@@ -3,7 +3,7 @@ import { computed, onMounted, onUnmounted, ref } from 'vue'
 import {
   ArrowDown, ArrowUpRight, CalendarDays, Check, ChevronRight, Clock3,
   Flower2, Leaf, Menu, Minus, Plus, Sparkles, Sprout, Sun, Wind, X
-} from 'lucide-vue-next'
+} from '@lucide/vue'
 
 type Treatment = { id: string; name: string; category: string; duration: string; price: number; note: string; image: string; accent: string }
 type Plant = { name: string; latin: string; quality: string; story: string; image: string }
