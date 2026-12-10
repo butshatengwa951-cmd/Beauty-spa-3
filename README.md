@@ -1,14 +1,14 @@
-# SŌMA — Come a Little Untamed
+# SŌMA — A Garden of Rituals
 
-An immersive botanical garden spa experience built with Vue 3, TypeScript, Vite and Three.js.
+A flowing botanical spa experience built with Vue 3, TypeScript and Vite. The treatment menu is the centre of the experience: explore by category, discover individual rituals and carry a selected treatment directly into the booking preview.
 
 ## The experience
-- A real-time 3D botanical garden built from procedural geometry.
-- Pointer-reactive camera movement, swaying leaves, floating pollen, winding pathways, water, garden arches and clickable flowers.
-- Loose, flowing page composition designed to feel like one continuous walk through a garden.
-- Interactive garden discoveries, ritual selection and a mood-based treatment finder.
-- Botanical discovery moments and a guided three-cycle breathing experience.
-- Responsive booking request drawer with optional add-ons and live price calculation.
+- An atmospheric photographic introduction to SŌMA.
+- A treatment-first menu with Massages, Facials, Body Rituals and Aromatherapy.
+- Interactive category filters and a selected-treatment feature with imagery, details, duration and sample pricing.
+- A responsive treatment list that keeps browsing quick and intuitive.
+- A booking drawer that carries the selected treatment through, with date, time, optional garden tea and an estimated total.
+- Organic shapes, soft transitions, botanical imagery and a warm, natural visual palette.
 
 ## Development
 
@@ -24,8 +24,6 @@ npm run typecheck
 npm run build
 ```
 
-The 3D garden uses WebGL through Three.js. Devices without WebGL support receive a photographic fallback. The project respects the user's reduced-motion preference.
+## Content and booking status
 
-## Booking status
-
-Booking is currently a front-end preview. Live availability, email confirmations, a database and payment processing have not been connected.
+Treatment names, descriptions, durations and prices are illustrative concept content and should be replaced with SŌMA's confirmed service menu. Booking is currently a front-end preview; live availability, email confirmations, a database and payment processing are not connected.
