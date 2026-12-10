@@ -1,16 +1,14 @@
-# SŌMA — Botanical Garden Spa
+# SŌMA — Come a Little Untamed
 
-An immersive, interactive botanical garden and spa concept built with Vue 3, TypeScript and Vite.
+An immersive botanical garden spa experience built with Vue 3, TypeScript, Vite and Three.js.
 
-## Experience
-
-- Cinematic garden landing with layered foliage and ambient motion.
-- Interactive garden map with four discoverable spaces.
-- Filterable treatment rituals with detail views.
-- Botanical discovery cards with individual plant stories.
-- “Find your ritual” guided selection.
-- Booking request drawer with treatment selection, date/time, add-ons and estimated total.
-- Responsive navigation, scroll reveals and reduced-motion support.
+## The experience
+- A real-time 3D botanical garden built from procedural geometry.
+- Pointer-reactive camera movement, swaying leaves, floating pollen, winding pathways, water, garden arches and clickable flowers.
+- Loose, flowing page composition designed to feel like one continuous walk through a garden.
+- Interactive garden discoveries, ritual selection and a mood-based treatment finder.
+- Botanical discovery moments and a guided three-cycle breathing experience.
+- Responsive booking request drawer with optional add-ons and live price calculation.
 
 ## Development
 
@@ -26,6 +24,8 @@ npm run typecheck
 npm run build
 ```
 
-## Notes
+The 3D garden uses WebGL through Three.js. Devices without WebGL support receive a photographic fallback. The project respects the user's reduced-motion preference.
 
-This is a front-end concept. Booking requests are preview interactions only; no live booking database, email delivery, payment gateway or confirmation service is connected yet. Photography is loaded from Unsplash and Google Fonts are loaded remotely.
+## Booking status
+
+Booking is currently a front-end preview. Live availability, email confirmations, a database and payment processing have not been connected.
