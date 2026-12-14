@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue'
+import { computed, onMounted, ref } from 'vue'
 import { ArrowUpRight, Check, Clock3, Menu, Plus, X } from '@lucide/vue'
 
 type Treatment = {
@@ -39,6 +39,22 @@ const selectedTime = ref('10:30')
 const includeTea = ref(true)
 const note = ref('')
 const toast = ref('')
+const showSteamIntro = ref(true)
+
+onMounted(() => {
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  const alreadySeen = sessionStorage.getItem('soma-steam-intro-seen') === '1'
+
+  if (reducedMotion || alreadySeen) {
+    showSteamIntro.value = false
+    return
+  }
+
+  sessionStorage.setItem('soma-steam-intro-seen', '1')
+  window.setTimeout(() => {
+    showSteamIntro.value = false
+  }, 1750)
+})
 
 const visibleTreatments = computed(() =>
   activeCategory.value === 'All treatments'
@@ -83,6 +99,19 @@ function closeBooking() {
 
 <template>
   <div class="soma">
+    <Transition name="steam-intro">
+      <div v-if="showSteamIntro" class="steam-intro" aria-hidden="true">
+        <div class="steam-plume steam-plume-one"></div>
+        <div class="steam-plume steam-plume-two"></div>
+        <div class="steam-plume steam-plume-three"></div>
+        <div class="steam-intro-brand">
+          <span class="steam-orbit">◉</span>
+          <strong>SŌMA</strong>
+          <small>TAKE A BREATH. SETTLE IN.</small>
+        </div>
+        <span class="steam-intro-index">BODY & BATH STUDIO · CAPE TOWN</span>
+      </div>
+    </Transition>
     <header class="topbar">
       <a class="wordmark" href="#home" aria-label="SŌMA home">
         <span class="brand-orbit">◉</span>
@@ -155,7 +184,10 @@ function closeBooking() {
 
         <div class="treatment-feature">
           <div class="feature-photo">
-            <img :src="selectedTreatment.image" :alt="selectedTreatment.name"/>
+            <Transition name="steam-image" mode="out-in">
+              <img :key="selectedTreatment.id" :src="selectedTreatment.image" :alt="selectedTreatment.name"/>
+            </Transition>
+            <div class="feature-steam" aria-hidden="true"></div>
             <span class="feature-photo-index">SŌMA / {{ String(treatments.findIndex(t => t.id === selectedTreatment.id) + 1).padStart(2, '0') }}</span>
             <span class="feature-photo-label">{{ selectedTreatment.ingredient }}</span>
           </div>
