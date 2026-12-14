@@ -101,9 +101,12 @@ function closeBooking() {
   <div class="soma">
     <Transition name="steam-intro">
       <div v-if="showSteamIntro" class="steam-intro" aria-hidden="true">
-        <div class="steam-plume steam-plume-one"></div>
-        <div class="steam-plume steam-plume-two"></div>
-        <div class="steam-plume steam-plume-three"></div>
+        <div class="loader-orb">
+          <span class="loader-steam loader-steam-one"></span>
+          <span class="loader-steam loader-steam-two"></span>
+          <span class="loader-steam loader-steam-three"></span>
+          <span class="loader-bowl"></span>
+        </div>
         <div class="steam-intro-brand">
           <span class="steam-orbit">◉</span>
           <strong>SŌMA</strong>
