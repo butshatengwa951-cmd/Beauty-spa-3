@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
-import { ArrowDown, ArrowUpRight, Check, Clock3, Leaf, Plus, X } from '@lucide/vue'
+import { ArrowUpRight, Check, Clock3, Leaf, Menu, Plus, X } from '@lucide/vue'
 
 type Treatment = {
   id: string
@@ -27,6 +27,7 @@ const treatments: Treatment[] = [
 ]
 
 const categories = ['All treatments', 'Massages', 'Facials', 'Body rituals', 'Aromatherapy']
+const menuOpen = ref(false)
 const activeCategory = ref('All treatments')
 const selectedId = ref('slow-touch')
 const bookingOpen = ref(false)
@@ -81,13 +82,16 @@ function closeBooking() {
   <div class="soma">
     <header class="site-nav">
       <a class="wordmark" href="#home"><span class="wordmark-flower">✳</span><span>SŌMA<small>GARDEN SPA · CAPE TOWN</small></span></a>
-      <nav class="desktop-links">
-        <a href="#treatments">Treatments</a>
-        <a href="#approach">Our approach</a>
-        <a href="#garden">The garden</a>
+      <button class="mobile-menu-toggle" type="button" :aria-expanded="menuOpen" aria-controls="soma-mobile-navigation" :aria-label="menuOpen ? 'Close navigation' : 'Open navigation'" @click="menuOpen = !menuOpen">
+        <X v-if="menuOpen" :size="21"/><Menu v-else :size="21"/>
+      </button>
+      <nav id="soma-mobile-navigation" class="desktop-links" :class="{ 'nav-open': menuOpen }" aria-label="Main navigation">
+        <a href="#treatments" @click="menuOpen = false">Treatments</a>
+        <a href="#approach" @click="menuOpen = false">Our approach</a>
+        <a href="#garden" @click="menuOpen = false">The garden</a>
+        <button class="mobile-nav-book" type="button" @click="openBooking(); menuOpen = false">Find your ritual <ArrowUpRight :size="15"/></button>
       </nav>
       <button class="nav-book" @click="openBooking()">Find your ritual <ArrowUpRight :size="15"/></button>
-      <a class="mobile-book" href="#treatments" aria-label="Explore treatments"><ArrowDown/></a>
     </header>
 
     <main>
