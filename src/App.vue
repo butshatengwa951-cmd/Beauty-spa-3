@@ -147,7 +147,7 @@ function closeBooking() {
 
         <div class="hero-visual waterfall-visual" aria-hidden="true">
           <div class="hero-photo waterfall-photo">
-            <img src="/soma-waterfall-hero.webp" alt="" fetchpriority="high"/>
+            <img src="/soma-waterfall-hero.webp" alt="" fetchpriority="high" decoding="async"/>
           </div>
           <div class="waterfall-flow waterfall-flow-one"></div>
           <div class="waterfall-flow waterfall-flow-two"></div>
