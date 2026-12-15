@@ -1186,3 +1186,394 @@ body,.soma { background:#e9f0ee; color:#173c3a; }
     animation:none !important;
   }
 }
+
+
+/* SŌMA 03 — a full-bleed waterfall sanctuary */
+.soma .topbar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 40;
+  min-height: 94px;
+  padding: 0 clamp(20px, 5.2vw, 84px);
+  color: #eff8f5;
+  background: linear-gradient(180deg, rgba(4, 23, 25, .62), rgba(4, 23, 25, 0));
+  border: 0;
+}
+.soma .wordmark,
+.soma .brand-type { color: #eff8f5; }
+.soma .brand-orbit {
+  color: #eff8f5;
+  border-color: rgba(215, 241, 236, .72);
+  background: rgba(7, 39, 40, .18);
+}
+.soma .main-navigation > a { color: rgba(239, 248, 245, .88); }
+.soma .topbar-book {
+  color: #f2faf7;
+  border: 1px solid rgba(221, 243, 238, .58);
+  background: rgba(7, 39, 40, .12);
+}
+.soma .topbar-book:hover {
+  color: #123b3a;
+  background: #e6f4f0;
+}
+.soma .mobile-menu-toggle {
+  color: #eff8f5;
+  border-color: rgba(221, 243, 238, .55);
+  background: rgba(7, 39, 40, .2);
+}
+
+.soma .hero.hero-waterfall {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 740px;
+  height: 100svh;
+  max-height: 1080px;
+  padding: 150px clamp(24px, 9.5vw, 148px) 116px;
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: 0;
+  color: #f0f8f5;
+  background: #071f21;
+}
+.soma .hero.hero-waterfall::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, rgba(3, 21, 23, .84) 0%, rgba(3, 21, 23, .63) 31%, rgba(3, 21, 23, .16) 67%, rgba(3, 21, 23, .25) 100%),
+    linear-gradient(0deg, rgba(3, 19, 21, .64) 0%, transparent 38%, rgba(3, 19, 21, .12) 100%);
+}
+.soma .hero.hero-waterfall::after {
+  content: none;
+  display: none;
+}
+.soma .waterfall-visual {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.soma .waterfall-photo {
+  position: absolute;
+  inset: -2%;
+  z-index: 0;
+  width: 104%;
+  height: 104%;
+  max-width: none;
+  overflow: hidden;
+  border-radius: 0;
+  background: #0a3436;
+  box-shadow: none;
+}
+.soma .waterfall-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 58% 52%;
+  filter: saturate(.82) brightness(.76) contrast(1.06);
+  transform: scale(1.06);
+  animation: waterfall-scene-drift 28s ease-in-out infinite alternate;
+  will-change: transform;
+}
+.soma .waterfall-flow {
+  position: absolute;
+  z-index: 1;
+  top: -18%;
+  right: -3%;
+  bottom: 12%;
+  left: 43%;
+  pointer-events: none;
+  opacity: .24;
+  mix-blend-mode: screen;
+  background:
+    repeating-linear-gradient(176deg, transparent 0 14px, rgba(226, 250, 247, .23) 16px, transparent 19px 33px),
+    repeating-linear-gradient(92deg, transparent 0 22px, rgba(209, 244, 240, .14) 24px, transparent 27px 49px);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 20%, #000 88%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 20%, #000 88%, transparent);
+  animation: waterfall-current 7.5s linear infinite;
+}
+.soma .waterfall-flow-two {
+  top: -32%;
+  left: 54%;
+  opacity: .15;
+  filter: blur(5px);
+  background:
+    repeating-linear-gradient(177deg, transparent 0 23px, rgba(223, 250, 247, .28) 26px, transparent 30px 58px),
+    repeating-linear-gradient(88deg, transparent 0 35px, rgba(184, 228, 224, .18) 37px, transparent 41px 73px);
+  animation-duration: 12s;
+  animation-direction: reverse;
+}
+.soma .waterfall-mist {
+  position: absolute;
+  z-index: 2;
+  inset: 30% -8% -14%;
+  pointer-events: none;
+  opacity: .62;
+  background:
+    radial-gradient(ellipse at 66% 50%, rgba(205, 239, 234, .23), transparent 37%),
+    radial-gradient(ellipse at 54% 73%, rgba(174, 221, 216, .19), transparent 45%),
+    radial-gradient(ellipse at 92% 71%, rgba(218, 245, 240, .12), transparent 32%);
+  filter: blur(22px);
+  animation: waterfall-mist-breathe 11s ease-in-out infinite alternate;
+}
+.soma .waterfall-waterline {
+  position: absolute;
+  z-index: 2;
+  left: -15%;
+  right: -15%;
+  bottom: -13%;
+  height: 43%;
+  pointer-events: none;
+  opacity: .25;
+  background:
+    repeating-radial-gradient(ellipse at 55% 0%, transparent 0 26px, rgba(208, 241, 237, .19) 28px, transparent 30px 53px);
+  -webkit-mask-image: linear-gradient(0deg, #000, transparent 92%);
+  mask-image: linear-gradient(0deg, #000, transparent 92%);
+  animation: waterfall-ripples 17s ease-in-out infinite alternate;
+}
+.soma .waterfall-copy {
+  position: relative;
+  z-index: 4;
+  width: min(760px, 72%);
+  max-width: 760px;
+  padding: 0;
+  animation: waterfall-copy-drift 13s ease-in-out infinite;
+}
+.soma .waterfall-copy .eyebrow {
+  color: rgba(218, 241, 236, .9);
+  font-size: 9px;
+  letter-spacing: .26em;
+}
+.soma .waterfall-copy .eyebrow i { background: #9ed0c9; }
+.soma .waterfall-copy .hero-index {
+  margin: 43px 0 22px 5px;
+  color: rgba(201, 231, 226, .78);
+  font-size: 9px;
+  letter-spacing: .28em;
+}
+.soma .waterfall-copy h1 {
+  max-width: 820px;
+  margin: 0;
+  color: #f2f8f5;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(78px, 10.2vw, 154px);
+  font-weight: 400;
+  line-height: .78;
+  letter-spacing: -.06em;
+  text-shadow: 0 5px 35px rgba(0, 15, 16, .18);
+}
+.soma .waterfall-copy h1 em {
+  display: inline-block;
+  margin: 17px 0 0 .48em;
+  color: #b8ded9;
+  font-weight: 400;
+}
+.soma .waterfall-copy .hero-description {
+  max-width: 430px;
+  margin: 38px 0 0 8px;
+  color: rgba(232, 245, 241, .84);
+  font-size: 14px;
+  font-weight: 300;
+  line-height: 1.9;
+}
+.soma .waterfall-copy .hero-actions {
+  margin: 31px 0 0 8px;
+  gap: 24px;
+  align-items: center;
+}
+.soma .waterfall-copy .primary-button {
+  min-height: 55px;
+  padding: 0 24px;
+  border: 1px solid rgba(237, 249, 245, .64);
+  border-radius: 999px;
+  color: #123b3a;
+  background: rgba(235, 246, 243, .95);
+  font-size: 9px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  box-shadow: 0 9px 35px rgba(0, 20, 21, .14);
+}
+.soma .waterfall-copy .primary-button:hover {
+  color: #0d3031;
+  background: #fff;
+  transform: translateY(-3px);
+}
+.soma .waterfall-copy .hero-duration {
+  color: rgba(208, 233, 228, .82);
+  font-size: 8px;
+  line-height: 1.8;
+  letter-spacing: .17em;
+}
+.soma .waterfall-side-note {
+  position: absolute;
+  z-index: 4;
+  top: 50%;
+  right: clamp(18px, 3.7vw, 56px);
+  color: rgba(228, 245, 241, .68);
+  font: 7px/1.5 'Manrope', sans-serif;
+  letter-spacing: .24em;
+  writing-mode: vertical-rl;
+  transform: translateY(-50%);
+}
+.soma .hero-bottom {
+  z-index: 5;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  min-height: 66px;
+  padding: 16px clamp(24px, 5.3vw, 80px);
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  color: rgba(210, 236, 230, .72);
+  border: 0;
+  border-top: 1px solid rgba(222, 244, 239, .19);
+  border-radius: 0;
+  background: linear-gradient(90deg, rgba(5, 28, 29, .42), rgba(5, 28, 29, .12));
+  backdrop-filter: blur(8px);
+  font-size: 8px;
+  letter-spacing: .2em;
+}
+.soma .hero-bottom span:last-child {
+  margin-left: auto;
+  color: rgba(240, 249, 246, .9);
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 18px;
+  font-style: italic;
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+@keyframes waterfall-scene-drift {
+  0% { transform: scale(1.06) translate3d(-.3%, -.2%, 0); }
+  50% { transform: scale(1.12) translate3d(.35%, .2%, 0); }
+  100% { transform: scale(1.08) translate3d(.1%, -.35%, 0); }
+}
+@keyframes waterfall-current {
+  from { background-position: 0 0, 0 0; }
+  to { background-position: 0 220px, 0 150px; }
+}
+@keyframes waterfall-mist-breathe {
+  0% { transform: translate3d(-2%, 0, 0) scale(.96); opacity: .4; }
+  100% { transform: translate3d(2%, -4%, 0) scale(1.08); opacity: .78; }
+}
+@keyframes waterfall-ripples {
+  0% { transform: scale(1) translate3d(-1%, 0, 0); background-position: 0 0; }
+  100% { transform: scale(1.08) translate3d(1%, -5%, 0); background-position: 42px 18px; }
+}
+@keyframes waterfall-copy-drift {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(0, -5px, 0); }
+}
+@media(max-width: 1050px) {
+  .soma .hero.hero-waterfall {
+    padding-left: clamp(28px, 7vw, 80px);
+    padding-right: clamp(28px, 7vw, 80px);
+  }
+  .soma .waterfall-copy { width: min(700px, 78%); }
+  .soma .waterfall-flow { left: 36%; }
+}
+@media(max-width: 760px) {
+  .soma .topbar {
+    min-height: 78px;
+    padding: 0 22px;
+  }
+  .soma .hero.hero-waterfall {
+    height: auto;
+    min-height: 790px;
+    max-height: none;
+    padding: 176px 25px 112px;
+    align-items: flex-end;
+    border-radius: 0 0 42px 42px;
+  }
+  .soma .hero.hero-waterfall::before {
+    background:
+      linear-gradient(0deg, rgba(3, 20, 22, .9) 0%, rgba(3, 20, 22, .57) 46%, rgba(3, 20, 22, .12) 100%),
+      linear-gradient(90deg, rgba(3, 20, 22, .2), transparent 78%);
+  }
+  .soma .waterfall-photo img {
+    object-position: 57% center;
+    filter: saturate(.82) brightness(.66) contrast(1.05);
+  }
+  .soma .waterfall-flow { left: 16%; opacity: .2; }
+  .soma .waterfall-flow-two { left: 42%; opacity: .13; }
+  .soma .waterfall-mist { inset: 42% -10% -12%; }
+  .soma .waterfall-copy {
+    width: 100%;
+    max-width: 620px;
+    padding-bottom: 26px;
+    animation-duration: 17s;
+  }
+  .soma .waterfall-copy .hero-index {
+    margin: 30px 0 18px 3px;
+    font-size: 8px;
+  }
+  .soma .waterfall-copy h1 {
+    font-size: clamp(70px, 15vw, 112px);
+    line-height: .82;
+  }
+  .soma .waterfall-copy h1 em { margin-top: 12px; }
+  .soma .waterfall-copy .hero-description {
+    max-width: 410px;
+    margin: 26px 0 0 3px;
+    font-size: 13px;
+  }
+  .soma .waterfall-copy .hero-actions {
+    margin: 25px 0 0 3px;
+    gap: 15px;
+  }
+  .soma .waterfall-side-note { display: none; }
+  .soma .hero-bottom {
+    min-height: 60px;
+    padding: 13px 22px;
+    gap: 10px;
+    font-size: 7px;
+    letter-spacing: .14em;
+    border-radius: 0 0 42px 42px;
+  }
+  .soma .hero-bottom span:last-child { font-size: 16px; }
+}
+@media(max-width: 420px) {
+  .soma .topbar { padding: 0 17px; }
+  .soma .hero.hero-waterfall {
+    min-height: 790px;
+    padding: 158px 20px 104px;
+  }
+  .soma .waterfall-copy .eyebrow { font-size: 7px; letter-spacing: .2em; }
+  .soma .waterfall-copy h1 { font-size: clamp(64px, 16vw, 78px); }
+  .soma .waterfall-copy .hero-description { max-width: 315px; }
+  .soma .waterfall-copy .hero-actions { gap: 13px; }
+  .soma .waterfall-copy .primary-button {
+    min-height: 50px;
+    padding: 0 17px;
+    font-size: 8px;
+    letter-spacing: .1em;
+  }
+  .soma .waterfall-copy .hero-duration { font-size: 7px; }
+  .soma .hero-bottom {
+    padding-inline: 17px;
+    font-size: 6px;
+    letter-spacing: .1em;
+  }
+  .soma .hero-bottom span:last-child { font-size: 14px; }
+}
+@media(prefers-reduced-motion: reduce) {
+  .soma .waterfall-copy,
+  .soma .waterfall-photo img,
+  .soma .waterfall-flow,
+  .soma .waterfall-mist,
+  .soma .waterfall-waterline {
+    animation: none !important;
+  }
+}

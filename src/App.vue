@@ -133,29 +133,33 @@ function closeBooking() {
     </header>
 
     <main>
-      <section id="home" class="hero">
-        <div class="hero-copy">
+      <section id="home" class="hero hero-waterfall">
+        <div class="hero-copy waterfall-copy">
           <span class="eyebrow"><i></i> CAPE TOWN · BODY & BATH STUDIO</span>
-          <p class="hero-index">A PRIVATE COASTAL SANCTUARY</p>
-          <h1>Return to<br/><em>your tide.</em></h1>
-          <p class="hero-description">Elemental treatments, thoughtful touch, and space to simply be. Come as you are. Leave feeling like yourself.</p>
+          <p class="hero-index">A SANCTUARY SHAPED BY WATER</p>
+          <h1>Let the noise<br/><em>fall away.</em></h1>
+          <p class="hero-description">A living cascade, restorative touch and slow rituals. Step out of the rush and return to yourself.</p>
           <div class="hero-actions">
-            <a class="primary-button" href="#treatments">Explore treatments <ArrowUpRight :size="17"/></a>
-            <span class="hero-duration">45—90 MINUTES<br/>MADE FOR YOUR RESET</span>
+            <a class="primary-button" href="#treatments">Enter the bathhouse <ArrowUpRight :size="17"/></a>
+            <span class="hero-duration">45—90 MINUTES<br/>YOUR TIME, UNRUSHED</span>
           </div>
-          <span class="hero-side-mark">SŌMA / 01</span>
         </div>
 
-        <div class="hero-visual">
-          <div class="sun-disc"></div>
-          <div class="hero-photo">
-            <img src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=2200&q=90" alt="Sunlit swimming pool with clean architectural lines"/>
+        <div class="hero-visual waterfall-visual" aria-hidden="true">
+          <div class="hero-photo waterfall-photo">
+            <img src="/soma-waterfall-hero.webp" alt="" fetchpriority="high"/>
           </div>
-          <div class="hero-photo-tag"><b>01</b><span>THE ART OF<br/>FEELING GOOD</span></div>
-          <div class="hero-stamp"><span>WATER</span><b>＋</b><span>WELLNESS</span></div>
-          <span class="hero-photo-caption">THE WATER IS 38°</span>
+          <div class="waterfall-flow waterfall-flow-one"></div>
+          <div class="waterfall-flow waterfall-flow-two"></div>
+          <div class="waterfall-mist"></div>
+          <div class="waterfall-waterline"></div>
+          <span class="waterfall-side-note">WATER IN MOTION · SŌMA / 03</span>
         </div>
-        <div class="hero-bottom"><span>SCROLL TO FIND YOUR RESET</span><span>33°55' S — 18°25' E</span></div>
+
+        <div class="hero-bottom">
+          <span>FOLLOW THE SOUND. FIND YOUR QUIET.</span>
+          <span>33°55' S — 18°25' E</span>
+        </div>
       </section>
 
       <div class="ticker" aria-label="SŌMA: slow down, tune in, come back to yourself">
