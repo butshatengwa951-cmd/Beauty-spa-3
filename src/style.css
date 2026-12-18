@@ -59,7 +59,7 @@ img { display: block; width: 100%; }
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.18'/%3E%3C/svg%3E");
 }
 
-.eyebrow, .announcement, .hero-note, .hero-image-label, .service-card-copy > span,
+.eyebrow, .hero-note, .hero-image-label, .service-card-copy > span,
 .group-index, .treatment-prices, .spa-day-card > div > span, .spa-day-card > a,
 .contact-details small, .footer-bottom, .back-top, .floating-contact {
   font-family: var(--sans);
@@ -78,20 +78,8 @@ img { display: block; width: 100%; }
   letter-spacing: .17em;
 }
 .eyebrow > span { width: 25px; height: 1px; background: var(--gold); }
-.announcement {
-  min-height: 31px;
-  padding: 6px 18px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 15px;
-  color: white;
-  background: var(--pink);
-  text-align: center;
-  font-size: 7px;
-  letter-spacing: .2em;
-}
-.announcement-dot { color: #ffe4a7; font-size: 11px; }
+
+
 
 /* A light, pretty masthead that lets the original logo lead */
 .site-header {
@@ -167,17 +155,7 @@ img { display: block; width: 100%; }
   font: 120px var(--serif);
   transform: rotate(-22deg);
 }
-.hero::after {
-  content: 'THE HEALING TOUCH';
-  position: absolute;
-  z-index: -1;
-  right: 5%;
-  bottom: 13%;
-  color: rgba(196, 123, 145, .13);
-  font: italic 70px var(--script);
-  transform: rotate(-8deg);
-  pointer-events: none;
-}
+
 .hero-copy { position: relative; z-index: 2; max-width: 590px; padding: 20px 0 35px; }
 .hero-copy .eyebrow { margin-bottom: 26px; }
 .hero h1 {
@@ -318,17 +296,7 @@ img { display: block; width: 100%; }
 }
 .about-image img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; filter: saturate(.78); }
 .about-copy { position: relative; max-width: 540px; padding: 35px 0; }
-.about-copy::before {
-  content: 'A little time for you';
-  position: absolute;
-  z-index: 0;
-  top: -4px;
-  left: -20px;
-  color: rgba(236, 7, 136, .14);
-  font: italic 78px/.9 var(--script);
-  white-space: nowrap;
-  pointer-events: none;
-}
+
 .about-copy .eyebrow { position: relative; }
 .about-copy h2, .section-heading h2, .treatments-heading h2, .day-spa-copy h2, .personal-section h2, .contact-heading h2 {
   position: relative;
@@ -599,7 +567,7 @@ img { display: block; width: 100%; }
   background: #f5e4e4;
   color: #694d49;
 }
-.footer-note { color: #876a62; font: italic 19px var(--serif); }
+
 .back-top { justify-self: end; color: var(--pink-dark); font-size: 7px; }
 .footer-bottom {
   grid-column: 1 / -1;
@@ -689,7 +657,6 @@ img { display: block; width: 100%; }
   .about-section { width: 86%; padding: 90px 0 100px; display: flex; flex-direction: column; gap: 42px; }
   .about-image { width: 79%; height: 360px; margin-left: 7%; align-self: flex-start; }
   .about-copy { width: 100%; padding: 12px 0; }
-  .about-copy::before { top: -28px; left: -7px; font-size: 64px; }
   .about-copy h2 { font-size: clamp(55px, 11vw, 73px); }
   .services-section { padding: 85px 0 95px; }
   .section-heading { width: 86%; display: block; margin-bottom: 35px; }
@@ -729,14 +696,12 @@ img { display: block; width: 100%; }
   .contact-details { margin-top: 38px; grid-template-columns: 1fr; }
   .site-footer { padding: 30px 7% 18px; grid-template-columns: 1fr auto; gap: 15px; }
   .footer-brand .brand-logo { height: 57px; max-width: 170px; }
-  .footer-note { grid-column: 1 / -1; grid-row: 2; font-size: 15px; }
   .back-top { grid-column: 2; grid-row: 1; font-size: 6px; }
   .footer-bottom { flex-wrap: wrap; font-size: 7px; }
   .floating-contact { right: 12px; bottom: 12px; min-height: 43px; padding-inline: 13px; }
 }
 
 @media (max-width: 420px) {
-  .announcement { gap: 8px; font-size: 6px; letter-spacing: .1em; }
   .brand-logo { height: 57px; max-width: 164px; }
   .hero { padding-inline: 6%; gap: 28px; }
   .hero h1 { font-size: clamp(62px, 16vw, 73px); }
@@ -845,7 +810,7 @@ img { display: block; width: 100%; }
 }
 @media (prefers-reduced-motion: reduce) {
   .scroll-reveal { opacity: 1; transform: none; }
-  .growing-plant.is-growing svg, .hero-image-label, .announcement-dot { animation: none; }
+  .growing-plant.is-growing svg, .hero-image-label { animation: none; }
   .plant-stem, .plant-branch { stroke-dashoffset: 0; }
   .plant-leaf { opacity: 1; transform: none; }
 }
