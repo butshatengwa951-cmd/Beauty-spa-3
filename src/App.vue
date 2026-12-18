@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue'
+import { computed, onMounted, onUnmounted, ref } from 'vue'
 import { ArrowUpRight, ChevronDown, Menu, X, Phone, Mail, Search } from '@lucide/vue'
 
 type Treatment = { name: string; prices: string[]; note?: string }
@@ -9,6 +9,36 @@ const menuOpen = ref(false)
 const activeCategory = ref('all')
 const expandedGroup = ref('massages')
 const searchTerm = ref('')
+
+let revealObserver: IntersectionObserver | undefined
+
+onMounted(() => {
+  const revealTargets = document.querySelectorAll(
+    '.about-image, .about-copy, .section-heading, .service-card, .treatments-heading, .menu-group, .day-spa-visual, .day-spa-copy, .personal-section > *, .contact-heading, .contact-details > a'
+  )
+  revealTargets.forEach((element) => element.classList.add('scroll-reveal'))
+
+  const plant = document.querySelector('.growing-plant')
+  if (plant) plant.classList.add('is-growing')
+
+  if (!('IntersectionObserver' in window)) {
+    revealTargets.forEach((element) => element.classList.add('is-visible'))
+    return
+  }
+
+  revealObserver = new IntersectionObserver((entries, observer) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-visible')
+        observer.unobserve(entry.target)
+      }
+    })
+  }, { threshold: 0.14, rootMargin: '0px 0px -45px 0px' })
+
+  revealTargets.forEach((element) => revealObserver?.observe(element))
+})
+
+onUnmounted(() => revealObserver?.disconnect())
 
 const groups: Group[] = [
   { id: 'massages', title: 'Massages', intro: 'A treatment for the way you want to feel.', treatments: [
@@ -121,6 +151,21 @@ function toggleGroup(id: string) {
           <p>Some days call for stillness. Others call for a little extra care. Choose the treatment that feels right, take your time, and let the moment be yours.</p>
           <p>From focused massages to facials and body treatments, The Healing Touch brings a thoughtful menu of care to you.</p>
           <a class="underlined-link" href="#treatments">Browse the treatment menu <ArrowUpRight :size="16" /></a>
+        </div>
+        <div class="growing-plant" aria-hidden="true">
+          <svg viewBox="0 0 180 230" role="presentation">
+            <path class="plant-stem" d="M90 184 C88 148 92 119 91 88 C90 65 82 43 72 26" />
+            <path class="plant-branch branch-left" d="M91 132 C70 120 55 106 43 88" />
+            <path class="plant-branch branch-right" d="M91 112 C112 99 126 81 134 61" />
+            <path class="plant-leaf leaf-one" d="M72 91 C43 91 28 73 31 51 C54 51 75 64 72 91Z" />
+            <path class="plant-leaf leaf-two" d="M108 101 C108 76 126 58 148 58 C151 81 132 101 108 101Z" />
+            <path class="plant-leaf leaf-three" d="M59 129 C37 136 18 126 13 106 C34 97 54 108 59 129Z" />
+            <path class="plant-leaf leaf-four" d="M100 143 C107 120 128 111 148 120 C142 141 121 151 100 143Z" />
+            <path class="plant-leaf leaf-five" d="M82 67 C64 49 68 26 85 13 C102 29 101 51 82 67Z" />
+            <path class="plant-pot" d="M58 181 H122 L113 222 H67Z" />
+            <path class="plant-pot-rim" d="M52 178 H128 V188 H52Z" />
+          </svg>
+          <span>GROW INTO YOUR GLOW</span>
         </div>
       </section>
 
