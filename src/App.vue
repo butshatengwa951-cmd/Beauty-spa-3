@@ -149,14 +149,21 @@ function toggleGroup(id: string) {
         </div>
         <button class="growing-plant" :class="{ 'is-growing': plantGrown }" type="button" :aria-pressed="plantGrown" :aria-label="plantGrown ? 'Reset the growing plant' : 'Make the plant grow'" @click="plantGrown = !plantGrown">
           <svg viewBox="0 0 180 230" role="presentation">
-            <path class="plant-stem" d="M90 184 C88 148 92 119 91 88 C90 65 82 43 72 26" />
-            <path class="plant-branch branch-left" d="M91 132 C70 120 55 106 43 88" />
-            <path class="plant-branch branch-right" d="M91 112 C112 99 126 81 134 61" />
-            <path class="plant-leaf leaf-one" d="M72 91 C43 91 28 73 31 51 C54 51 75 64 72 91Z" />
-            <path class="plant-leaf leaf-two" d="M108 101 C108 76 126 58 148 58 C151 81 132 101 108 101Z" />
-            <path class="plant-leaf leaf-three" d="M59 129 C37 136 18 126 13 106 C34 97 54 108 59 129Z" />
-            <path class="plant-leaf leaf-four" d="M100 143 C107 120 128 111 148 120 C142 141 121 151 100 143Z" />
-            <path class="plant-leaf leaf-five" d="M82 67 C64 49 68 26 85 13 C102 29 101 51 82 67Z" />
+            <path class="plant-stem" d="M91 188 C88 155 94 124 91 94 C90 78 93 64 103 48" />
+            <path class="plant-branch branch-left" d="M91 145 C70 133 55 119 43 101" />
+            <path class="plant-branch branch-right" d="M92 123 C112 111 126 94 135 76" />
+            <path class="plant-leaf leaf-one" d="M72 110 C43 110 28 92 31 70 C54 70 75 83 72 110Z" />
+            <path class="plant-leaf leaf-two" d="M108 111 C108 86 126 68 148 68 C151 91 132 111 108 111Z" />
+            <path class="plant-leaf leaf-three" d="M59 151 C37 158 18 148 13 128 C34 119 54 130 59 151Z" />
+            <path class="plant-leaf leaf-four" d="M100 157 C107 134 128 125 148 134 C142 155 121 165 100 157Z" />
+            <g class="rose-bloom">
+              <path class="rose-petal petal-back" d="M103 57 C79 51 75 29 92 17 C106 21 113 34 103 57Z" />
+              <path class="rose-petal petal-left" d="M101 51 C77 61 60 46 69 27 C85 21 99 32 101 51Z" />
+              <path class="rose-petal petal-right" d="M103 51 C111 27 134 24 145 42 C140 59 120 65 103 51Z" />
+              <path class="rose-petal petal-front" d="M91 48 C89 27 105 12 124 21 C136 38 122 57 103 61Z" />
+              <path class="rose-petal petal-cup" d="M80 49 C90 37 116 35 130 50 C126 69 104 78 88 65Z" />
+              <path class="rose-core" d="M99 52 C105 43 118 46 119 56 C116 65 103 66 99 57Z" />
+            </g>
             <path class="plant-pot" d="M58 181 H122 L113 222 H67Z" />
             <path class="plant-pot-rim" d="M52 178 H128 V188 H52Z" />
           </svg>
