@@ -106,7 +106,7 @@ function toggleGroup(id: string) {
 
 <template>
   <div class="healing-site">
-    <div class="announcement"><span>MOBILE MASSAGE THERAPIST</span><span class="announcement-dot">✳</span><span>CARE, WHERE YOU NEED IT</span></div>
+    <div class="announcement"><span>MOBILE MASSAGE THERAPIST</span><span class="announcement-dot">✳</span><span>YOUR MOMENT, YOUR WAY</span></div>
 
     <header class="site-header">
       <a class="brand" href="#home" aria-label="The Healing Touch home" @click="menuOpen = false">
@@ -126,14 +126,14 @@ function toggleGroup(id: string) {
     <main>
       <section id="home" class="hero">
         <div class="hero-copy">
-          <p class="eyebrow"><span></span> A MOMENT TO YOURSELF</p>
+          <p class="eyebrow"><span></span> THE HEALING TOUCH</p>
           <h1>Feel good<br/><em>in your own skin.</em></h1>
-          <p class="hero-intro">Massage, beauty and body treatments designed to help you slow down, reset and feel cared for — wherever you need us.</p>
+          <p class="hero-intro">Massage, beauty and body treatments, brought to you.</p>
           <div class="hero-actions">
             <a class="button button-dark" href="#treatments">Explore treatments <ArrowUpRight :size="17" /></a>
             <a class="text-link" :href="whatsappLink('a massage or spa treatment')" target="_blank" rel="noreferrer">Enquire with Florie</a>
           </div>
-          <div class="hero-note"><span>THE HEALING TOUCH</span><span>·</span><span>MOBILE MASSAGE THERAPIST</span></div>
+          <div class="hero-note"><span>MOBILE MASSAGE & BEAUTY</span></div>
         </div>
         <div class="hero-visual">
           <img src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=1500&q=88" alt="A peaceful spa treatment space in soft natural light" fetchpriority="high" />
@@ -146,10 +146,9 @@ function toggleGroup(id: string) {
           <img src="https://images.unsplash.com/photo-1600334129128-685c5582fd35?auto=format&fit=crop&w=1100&q=85" alt="A relaxing massage treatment" loading="lazy" />
         </div>
         <div class="about-copy">
-          <p class="eyebrow"><span></span> A PERSONAL KIND OF CARE</p>
+          <p class="eyebrow"><span></span> A LITTLE TIME FOR YOU</p>
           <h2>Make room<br/>for <em>feeling better.</em></h2>
-          <p>Some days call for stillness. Others call for a little extra care. Choose the treatment that feels right, take your time, and let the moment be yours.</p>
-          <p>From focused massages to facials and body treatments, The Healing Touch brings a thoughtful menu of care to you.</p>
+          <p>Relaxing massages and beauty treatments, in the comfort of your own space.</p>
           <a class="underlined-link" href="#treatments">Browse the treatment menu <ArrowUpRight :size="16" /></a>
         </div>
         <div class="growing-plant" aria-hidden="true">
@@ -172,20 +171,20 @@ function toggleGroup(id: string) {
       <section class="services-section">
         <div class="section-heading">
           <div><p class="eyebrow"><span></span> FIND YOUR KIND OF CARE</p><h2>A little something<br/><em>for yourself.</em></h2></div>
-          <p>Start with what you need today. Explore the collections below to find your next moment of care.</p>
+          
         </div>
         <div class="service-grid">
           <a class="service-card" href="#treatments" @click="selectCategory('massages')">
             <div class="service-image"><img src="https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=900&q=85" alt="Massage treatment" loading="lazy" /></div>
-            <div class="service-card-copy"><span>01 / UNWIND</span><h3>Massages</h3><p>Release tension and settle into stillness.</p><b>Explore massages <ArrowUpRight :size="15" /></b></div>
+            <div class="service-card-copy"><span>01 / UNWIND</span><h3>Massages</h3><b>Explore massages <ArrowUpRight :size="15" /></b></div>
           </a>
           <a class="service-card" href="#treatments" @click="selectCategory('facials')">
             <div class="service-image"><img src="https://images.unsplash.com/photo-1515377905703-c4788e51af15?auto=format&fit=crop&w=900&q=85" alt="Facial treatment" loading="lazy" /></div>
-            <div class="service-card-copy"><span>02 / REFRESH</span><h3>Skin & body</h3><p>Thoughtful treatments from head to toe.</p><b>Explore treatments <ArrowUpRight :size="15" /></b></div>
+            <div class="service-card-copy"><span>02 / REFRESH</span><h3>Skin & body</h3><b>Explore treatments <ArrowUpRight :size="15" /></b></div>
           </a>
           <a class="service-card" href="#treatments" @click="selectCategory('hands')">
             <div class="service-image"><img src="https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=900&q=85" alt="Manicure and nail care" loading="lazy" /></div>
-            <div class="service-card-copy"><span>03 / FINISH</span><h3>Hands & feet</h3><p>Little details that leave you feeling polished.</p><b>Explore beauty care <ArrowUpRight :size="15" /></b></div>
+            <div class="service-card-copy"><span>03 / FINISH</span><h3>Hands & feet</h3><b>Explore beauty care <ArrowUpRight :size="15" /></b></div>
           </a>
         </div>
       </section>
@@ -193,7 +192,7 @@ function toggleGroup(id: string) {
       <section id="treatments" class="treatments-section">
         <div class="treatments-heading">
           <div><p class="eyebrow"><span></span> THE TREATMENT MENU</p><h2>Find what feels<br/><em>right for you.</em></h2></div>
-          <p>{{ treatmentCount }} treatments across six collections. Browse the menu and prices, then contact Florie to ask about availability and arrangements.</p>
+          <p>Treatments & prices</p>
         </div>
         <div class="menu-tools">
           <div class="category-bar" role="group" aria-label="Filter treatment categories">
@@ -225,22 +224,21 @@ function toggleGroup(id: string) {
         <div class="day-spa-copy">
           <p class="eyebrow"><span></span> MAKE A DAY OF IT</p>
           <h2>Take a little<br/><em>longer for you.</em></h2>
-          <p>For when one treatment simply isn't enough. Set aside a few hours devoted to feeling good.</p>
+          
           <div class="spa-day-card"><div><span>THE FULL DAY SPA</span><strong>R1,950</strong></div><p>1 hour hot stone massage · 1 hour facial · 1 hour pedicure</p><a :href="whatsappLink('the Full Day Spa')" target="_blank" rel="noreferrer">Enquire about this day <ArrowUpRight :size="14" /></a></div>
           <div class="spa-day-card"><div><span>THE MINI DAY SPA</span><strong>R1,800</strong></div><p>1 hour deep tissue massage · 1 hour facial · 45 min body scrub / body wrap</p><a :href="whatsappLink('the Mini Day Spa')" target="_blank" rel="noreferrer">Enquire about this day <ArrowUpRight :size="14" /></a></div>
-          <small>Room service packages, as listed in the supplied brochure.</small>
+          
         </div>
       </section>
 
       <section class="personal-section">
-        <p class="eyebrow"><span></span> NEED A LITTLE GUIDANCE?</p>
-        <h2>Not sure where to start?</h2>
-        <p>Tell Florie what you have in mind. She can help you enquire about the right treatment, pricing and arrangements.</p>
+        <p class="eyebrow"><span></span> NEED HELP CHOOSING?</p>
+        <h2>Ask Florie.</h2>
         <a class="underlined-link" :href="whatsappLink('help choosing a treatment')" target="_blank" rel="noreferrer">Ask Florie <ArrowUpRight :size="16" /></a>
       </section>
 
       <section id="contact" class="contact-section">
-        <div class="contact-heading"><p class="eyebrow"><span></span> WHEN YOU'RE READY</p><h2>Your time<br/><em>starts here.</em></h2><p>Reach out to Florie to ask about treatments, pricing and availability.</p>
+        <div class="contact-heading"><p class="eyebrow"><span></span> WHEN YOU'RE READY</p><h2>Your time<br/><em>starts here.</em></h2>
           <a class="button button-pink" :href="whatsappLink('a treatment at The Healing Touch')" target="_blank" rel="noreferrer">Enquire on WhatsApp <ArrowUpRight :size="17" /></a>
         </div>
         <div class="contact-details">
@@ -254,7 +252,7 @@ function toggleGroup(id: string) {
 
     <footer class="site-footer">
       <a class="footer-brand" href="#home"><img class="brand-logo" src="/healing-touch-logo.svg" alt="The Healing Touch Mobile Massage Therapist" /></a>
-      <span class="footer-note">A moment of care, made just for you.</span>
+      
       <a href="#home" class="back-top">BACK TO TOP ↑</a>
       <div class="footer-bottom"><span>© {{ new Date().getFullYear() }} THE HEALING TOUCH</span><span>MADE WITH CARE</span></div>
     </footer>
