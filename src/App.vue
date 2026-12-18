@@ -9,6 +9,7 @@ const menuOpen = ref(false)
 const activeCategory = ref('all')
 const expandedGroup = ref('massages')
 const searchTerm = ref('')
+const plantGrown = ref(false)
 
 let revealObserver: IntersectionObserver | undefined
 
@@ -17,9 +18,6 @@ onMounted(() => {
     '.about-image, .about-copy, .section-heading, .service-card, .treatments-heading, .menu-group, .day-spa-visual, .day-spa-copy, .personal-section > *, .contact-heading, .contact-details > a'
   )
   revealTargets.forEach((element) => element.classList.add('scroll-reveal'))
-
-  const plant = document.querySelector('.growing-plant')
-  if (plant) plant.classList.add('is-growing')
 
   if (!('IntersectionObserver' in window)) {
     revealTargets.forEach((element) => element.classList.add('is-visible'))
@@ -106,8 +104,6 @@ function toggleGroup(id: string) {
 
 <template>
   <div class="healing-site">
-    <div class="announcement"><span>MOBILE MASSAGE THERAPIST</span><span class="announcement-dot">✳</span><span>YOUR MOMENT, YOUR WAY</span></div>
-
     <header class="site-header">
       <a class="brand" href="#home" aria-label="The Healing Touch home" @click="menuOpen = false">
         <img class="brand-logo" src="/healing-touch-logo.svg" alt="The Healing Touch Mobile Massage Therapist" />
@@ -151,7 +147,7 @@ function toggleGroup(id: string) {
           <p>Relaxing massages and beauty treatments, in the comfort of your own space.</p>
           <a class="underlined-link" href="#treatments">Browse the treatment menu <ArrowUpRight :size="16" /></a>
         </div>
-        <div class="growing-plant" aria-hidden="true">
+        <button class="growing-plant" :class="{ 'is-growing': plantGrown }" type="button" :aria-pressed="plantGrown" :aria-label="plantGrown ? 'Reset the growing plant' : 'Make the plant grow'" @click="plantGrown = !plantGrown">
           <svg viewBox="0 0 180 230" role="presentation">
             <path class="plant-stem" d="M90 184 C88 148 92 119 91 88 C90 65 82 43 72 26" />
             <path class="plant-branch branch-left" d="M91 132 C70 120 55 106 43 88" />
@@ -164,8 +160,7 @@ function toggleGroup(id: string) {
             <path class="plant-pot" d="M58 181 H122 L113 222 H67Z" />
             <path class="plant-pot-rim" d="M52 178 H128 V188 H52Z" />
           </svg>
-          <span>GROW INTO YOUR GLOW</span>
-        </div>
+        </button>
       </section>
 
       <section class="services-section">
