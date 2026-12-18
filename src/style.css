@@ -245,13 +245,13 @@ img { display: block; width: 100%; }
   transform: rotate(-8deg);
 }
 .hero-visual::after {
-  content: '🦋';
+  content: '✿';
   position: absolute;
   z-index: 2;
   top: 5%;
   left: 10%;
   color: var(--pink);
-  font-size: clamp(33px, 4vw, 52px);
+  font: 48px var(--serif);
   filter: saturate(1.15);
   transform: rotate(-17deg);
 }
@@ -596,10 +596,11 @@ img { display: block; width: 100%; }
   align-items: center;
   gap: 20px;
   color: #f9e8e3;
-  background: #71534c;
+  background: #f5e4e4;
+  color: #694d49;
 }
-.footer-note { color: #f1d5d1; font: italic 19px var(--serif); }
-.back-top { justify-self: end; color: #ffd2e3; font-size: 7px; }
+.footer-note { color: #876a62; font: italic 19px var(--serif); }
+.back-top { justify-self: end; color: var(--pink-dark); font-size: 7px; }
 .footer-bottom {
   grid-column: 1 / -1;
   margin-top: 19px;
@@ -607,8 +608,8 @@ img { display: block; width: 100%; }
   display: flex;
   justify-content: space-between;
   gap: 15px;
-  border-top: 1px solid rgba(255,255,255,.2);
-  color: rgba(255,255,255,.65);
+  border-top: 1px solid rgba(132, 94, 72, .2);
+  color: #9b8279;
   font-size: 7px;
 }
 .floating-contact {
