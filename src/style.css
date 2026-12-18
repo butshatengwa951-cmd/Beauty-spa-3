@@ -1208,3 +1208,97 @@ img { display: block; width: 100%; }
 @media (prefers-reduced-motion: reduce) {
   .plant-prompt { animation: none; }
 }
+
+
+/* Mobile chapters: give every part of the spa journey its own little setting. */
+@media (max-width: 700px) {
+  .healing-site {
+    background: #fffbed;
+  }
+
+  .about-section {
+    width: 92%;
+    margin: 22px auto 18px;
+    padding: 48px 7% 118px;
+    border: 1px solid rgba(201, 0, 112, .12);
+    border-radius: 34px 34px 48px 34px;
+    background:
+      radial-gradient(ellipse at 100% 0%, rgba(242, 138, 185, .17), transparent 38%),
+      linear-gradient(145deg, #fff9f4, #f9e9ed);
+    box-shadow: 0 12px 34px rgba(130, 78, 83, .07);
+  }
+
+  .services-section {
+    width: calc(100% - 24px);
+    margin: 24px auto;
+    padding: 58px 0 66px;
+    overflow: hidden;
+    border: 1px solid rgba(196, 123, 145, .2);
+    border-radius: 42px 28px 42px 28px;
+    box-shadow: 0 12px 32px rgba(130, 78, 83, .07);
+  }
+
+  .treatments-section {
+    width: calc(100% - 24px);
+    margin: 24px auto;
+    padding: 62px 7% 68px;
+    overflow: hidden;
+    border: 1px solid rgba(174, 128, 88, .2);
+    border-radius: 28px 42px 28px 42px;
+    background:
+      radial-gradient(ellipse at 0% 100%, rgba(242, 138, 185, .14), transparent 35%),
+      linear-gradient(160deg, #fffdf5, #fff8ed);
+    box-shadow: 0 12px 32px rgba(130, 78, 83, .065);
+  }
+
+  .day-spa-section {
+    width: calc(100% - 24px);
+    margin: 24px auto;
+    overflow: hidden;
+    border: 1px solid rgba(201, 0, 112, .15);
+    border-radius: 42px 28px 42px 28px;
+    box-shadow: 0 14px 36px rgba(130, 78, 83, .1);
+  }
+
+  .day-spa-visual {
+    min-height: 330px;
+    height: 330px;
+  }
+
+  .day-spa-copy {
+    padding: 48px 8% 54px;
+    background:
+      radial-gradient(ellipse at 100% 0%, rgba(255,255,255,.5), transparent 35%),
+      #f4d5df;
+  }
+
+  .personal-section {
+    width: calc(100% - 24px);
+    margin: 24px auto;
+    padding: 68px 7% 74px;
+    border: 1px solid rgba(255,255,255,.38);
+    border-radius: 34px 46px 34px 46px;
+    box-shadow: 0 14px 34px rgba(174, 0, 94, .16);
+  }
+
+  .contact-section {
+    width: calc(100% - 24px);
+    margin: 24px auto 18px;
+    padding: 62px 8% 58px;
+    overflow: hidden;
+    border: 1px solid rgba(196, 123, 145, .2);
+    border-radius: 44px 28px 44px 28px;
+    box-shadow: 0 12px 32px rgba(130, 78, 83, .07);
+  }
+
+  .site-footer {
+    margin-top: 24px;
+    border-top: 1px solid rgba(196, 123, 145, .22);
+  }
+}
+
+@media (max-width: 420px) {
+  .about-section { width: 93%; padding-inline: 6%; }
+  .services-section, .treatments-section, .day-spa-section,
+  .personal-section, .contact-section { width: calc(100% - 18px); }
+}
