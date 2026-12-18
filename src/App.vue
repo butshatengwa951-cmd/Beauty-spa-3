@@ -225,6 +225,7 @@ function toggleGroup(id: string) {
           <a class="underlined-link" href="#treatments">Browse the treatment menu <ArrowUpRight :size="16" /></a>
         </div>
         <button class="growing-plant" :class="{ 'is-growing': plantGrown }" type="button" :aria-pressed="plantGrown" :aria-label="plantGrown ? 'Reset the growing plant' : 'Make the plant grow'" @click="plantGrown = !plantGrown">
+          <span class="plant-prompt" aria-hidden="true">{{ plantGrown ? 'so cute!' : 'click me!' }} <span class="plant-prompt-heart">♡</span></span>
           <svg viewBox="0 0 180 230" role="presentation">
             <path class="plant-stem" d="M91 188 C88 155 94 124 91 94 C90 78 93 64 103 48" />
             <path class="plant-branch branch-left" d="M91 145 C70 133 55 119 43 101" />
