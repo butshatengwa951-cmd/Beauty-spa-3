@@ -1085,3 +1085,36 @@ img { display: block; width: 100%; }
   .day-spa-copy::after { animation: none; }
 }
 
+
+
+/* Pink portrait illustration in place of the hero slogan */
+.hero-girl-art {
+  position: absolute;
+  z-index: 4;
+  right: -1%;
+  bottom: 1%;
+  width: clamp(145px, 19vw, 235px);
+  pointer-events: none;
+  animation: girl-float 7s ease-in-out infinite;
+  filter: drop-shadow(0 10px 12px rgba(143, 54, 91, .12));
+}
+.hero-girl-art svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+@keyframes girl-float {
+  0%, 100% { transform: translateY(0) rotate(1deg); }
+  50% { transform: translateY(-7px) rotate(-1deg); }
+}
+@media (max-width: 700px) {
+  .hero-girl-art {
+    right: -4%;
+    bottom: 0;
+    width: clamp(125px, 36vw, 175px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-girl-art { animation: none; }
+}
