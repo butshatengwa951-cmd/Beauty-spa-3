@@ -133,7 +133,30 @@ function toggleGroup(id: string) {
         </div>
         <div class="hero-visual">
           <img src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=1500&q=88" alt="A peaceful spa treatment space in soft natural light" fetchpriority="high" />
-          <div class="hero-image-label"><span>MAKE SPACE</span><span>TO FEEL LIKE YOU</span></div>
+          <div class="hero-girl-art" role="img" aria-label="A delicate pink illustration of a woman with flowing hair and flowers">
+            <svg viewBox="0 0 360 430" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <defs>
+                <linearGradient id="hairPink" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f6a7c9"/><stop offset=".55" stop-color="#df4b91"/><stop offset="1" stop-color="#b91c69"/></linearGradient>
+                <linearGradient id="dressPink" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff0f5"/><stop offset="1" stop-color="#e96aa5"/></linearGradient>
+              </defs>
+              <path d="M66 402c-9-72 4-132 47-171 20-18 42-24 69-24 47 0 91 23 111 66 17 37 14 82 2 129Z" fill="url(#dressPink)" stroke="#c90070" stroke-width="2.2"/>
+              <path d="M132 244c-31-34-43-78-33-125 10-48 49-80 99-79 57 1 92 43 91 101-1 40-19 77-47 103-22 20-87 28-110 0Z" fill="url(#hairPink)" stroke="#c90070" stroke-width="2.5"/>
+              <path d="M135 131c-3-34 16-66 48-76 35-11 69 8 77 42 8 31-5 77-24 104-15 21-37 35-60 28-25-8-39-43-41-98Z" fill="#f6c6cf" stroke="#c47b91" stroke-width="1.8"/>
+              <path d="M128 139c-15-51 5-98 48-115 41-16 89 4 104 43-24-17-43-18-62-9-21 10-29 27-49 38-12 7-26 12-41 43Z" fill="url(#hairPink)"/>
+              <path d="M126 123c-29 29-34 83-15 129 9 22 22 38 37 50-8-37-8-69 2-98 8-24 19-41 34-57-26 5-43-3-58-24Z" fill="url(#hairPink)"/>
+              <path d="M246 103c28 27 35 67 26 111-6 30-19 54-40 73 5-34 3-65-8-91-9-20-20-35-36-48 28-1 46-16 58-45Z" fill="url(#hairPink)"/>
+              <path d="M163 160c7 5 14 5 21 0M215 160c7 5 14 5 21 0" fill="none" stroke="#8f4960" stroke-width="2" stroke-linecap="round"/>
+              <path d="M198 179c4 4 8 4 12 0M178 202c15 10 32 10 47-1" fill="none" stroke="#c47b91" stroke-width="2" stroke-linecap="round"/>
+              <path d="M152 247c16 16 31 23 49 23 20 0 39-8 54-24l25 30c-20 30-46 44-79 44-32 0-59-15-77-43Z" fill="#f8d9e5" stroke="#d95c98" stroke-width="1.8"/>
+              <path d="M96 102c-22-26-12-55 10-65 1 22 10 32 25 40M261 70c19-23 43-17 49 4-15 0-25 8-31 23" fill="none" stroke="#c90070" stroke-width="2" stroke-linecap="round"/>
+              <g fill="#f28ab9" stroke="#c90070" stroke-width="1.2">
+                <path d="M87 82c-17-10-13-29 2-34 13 8 13 23-2 34Zm0 0c-4-19 10-30 24-22 3 15-8 25-24 22Zm0 0c17-9 30 2 25 17-14 8-26-1-25-17Z"/>
+                <path d="M286 111c-16-9-13-27 2-33 12 8 12 22-2 33Zm0 0c-4-18 10-29 23-21 3 14-8 24-23 21Zm0 0c16-8 29 2 24 17-13 8-25-1-24-17Z"/>
+              </g>
+              <g fill="none" stroke="#c90070" stroke-width="1.7" stroke-linecap="round"><path d="M87 82c-2 17-12 28-26 35m225-6c9 15 20 23 34 28"/><path d="M115 315c-20 21-27 45-21 72m162-63c19 19 27 43 24 68"/></g>
+              <g fill="#f28ab9"><circle cx="61" cy="118" r="3"/><circle cx="326" cy="150" r="3"/><circle cx="73" cy="354" r="2.5"/><circle cx="300" cy="360" r="2.5"/></g>
+            </svg>
+          </div>
         </div>
       </section>
 
