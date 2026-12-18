@@ -1,284 +1,269 @@
 <script setup lang="ts">
-import { computed, onMounted, ref } from 'vue'
-import { ArrowUpRight, Check, Clock3, Menu, Plus, X } from '@lucide/vue'
+import { ref } from 'vue'
+import { ArrowUpRight, ChevronDown, Menu, X } from '@lucide/vue'
 
-type Treatment = {
-  id: string
-  category: string
-  name: string
-  subtitle: string
-  duration: string
-  price: number
-  description: string
-  detail: string
-  image: string
-  ingredient: string
-}
+const menuOpen = ref(false)
+const openQuestion = ref<number | null>(0)
 
-const treatments: Treatment[] = [
-  { id: 'slow-touch', category: 'Massages', name: 'The Slow Touch', subtitle: 'A full-body exhale', duration: '60 min', price: 780, description: 'A full-body massage shaped around long, flowing movements and a little room to exhale.', detail: 'A grounding blend of warm oil, unhurried pressure and quiet time. Your therapist adjusts the rhythm to what your body needs on the day.', image: 'https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=1800&q=90', ingredient: 'WARM OIL · SLOW PRESSURE' },
-  { id: 'deep-earth', category: 'Massages', name: 'Deep Release', subtitle: 'For everything you have been carrying', duration: '75 min', price: 950, description: 'Focused, deeper bodywork for tired muscles, held tension and the weight of a long week.', detail: 'A considered combination of firm pressure, slow release and heated compresses. The pace stays attentive, never rushed.', image: 'https://images.unsplash.com/photo-1519823551278-64ac92734fb1?auto=format&fit=crop&w=1800&q=90', ingredient: 'FOCUSED BODYWORK · HEAT' },
-  { id: 'morning-dew', category: 'Facials', name: 'The Skin Reset', subtitle: 'A fresher start for your skin', duration: '60 min', price: 820, description: 'A replenishing facial with gentle exfoliation, a cool compress and a deeply hydrating finish.', detail: 'A quiet reset for skin that feels a little dull or thirsty. Includes a skin consultation, cleanse, gentle exfoliation, facial massage and a nourishing mask.', image: 'https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=1800&q=90', ingredient: 'COOL COMPRESS · DEEP HYDRATION' },
-  { id: 'garden-glow', category: 'Facials', name: 'The Bright Facial', subtitle: 'Let a little light back in', duration: '75 min', price: 990, description: 'A restorative facial designed to leave skin feeling supple, calm and cared for.', detail: 'Layered hydration, a slow facial massage and a comforting mask come together in a treatment that gives your skin time to settle.', image: 'https://images.unsplash.com/photo-1600334129128-685c5582fd35?auto=format&fit=crop&w=1800&q=90', ingredient: 'SOFT EXFOLIATION · GLOW' },
-  { id: 'wildflower-polish', category: 'Body rituals', name: 'The Salt Polish', subtitle: 'Smooth from head to toe', duration: '75 min', price: 890, description: 'A full-body exfoliation followed by a slow, nourishing application of body butter.', detail: 'A gentle mineral polish smooths the skin before a rich moisturising ritual. Best enjoyed without anywhere else to be afterwards.', image: 'https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=1800&q=90', ingredient: 'MINERAL SALT · BODY BUTTER' },
-  { id: 'warmth-wrap', category: 'Body rituals', name: 'The Warmth Wrap', subtitle: 'A cocoon of calm', duration: '90 min', price: 1120, description: 'A comforting body wrap with warm towels, nourishing care and a restorative scalp massage.', detail: 'Your ritual begins with a gentle body preparation, followed by a warm wrap and a slow scalp and shoulder massage while the ingredients settle.', image: 'https://images.unsplash.com/photo-1515377905703-c4788e51af15?auto=format&fit=crop&w=1800&q=90', ingredient: 'WARM TOWELS · FULL-BODY CARE' },
-  { id: 'aroma-grounding', category: 'Aromatherapy', name: 'The Scent Session', subtitle: 'Choose a scent. Find a slower pace.', duration: '60 min', price: 760, description: 'A sensory treatment pairing slow massage with an aroma selected for the moment.', detail: 'Begin with a small scent consultation, then settle into a gentle full-body massage using a personalised aromatic blend.', image: 'https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?auto=format&fit=crop&w=1800&q=90', ingredient: 'PERSONALISED AROMA · SLOW MASSAGE' },
-  { id: 'steam-and-still', category: 'Aromatherapy', name: 'Steam & Still', subtitle: 'Heat, then quiet', duration: '45 min', price: 590, description: 'A gentle steam ritual followed by a warm foot soak and a cup of something refreshing.', detail: 'A slower sensory pause rather than a massage. Breathe, soak, and take a moment before returning to the day.', image: 'https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=1800&q=90', ingredient: 'STEAM · WARM SOAK · STILLNESS' }
+const treatmentGroups = [
+  {
+    number: '01',
+    title: 'Massage',
+    note: 'Let the day leave your shoulders.',
+    body: 'Slow down with a restorative massage, shaped around the kind of care your body needs.',
+    image: 'https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=1100&q=85',
+    alt: 'A peaceful spa setting prepared for a massage',
+    tag: 'RESTORE'
+  },
+  {
+    number: '02',
+    title: 'Facials',
+    note: 'A little time for your skin.',
+    body: 'Replenishing facial care and a moment to switch off, settle in and feel looked after.',
+    image: 'https://static.wixstatic.com/media/ae6e1c_af8e6f34baaa468cb8224a66794bfd57~mv2.png/v1/fill/w_1254%2Ch_1254%2Cal_c%2Cq_90%2Cenc_auto/ae6e1c_af8e6f34baaa468cb8224a66794bfd57~mv2.png',
+    alt: 'A therapist giving a relaxing facial treatment',
+    tag: 'REPLENISH'
+  },
+  {
+    number: '03',
+    title: 'Signature rituals',
+    note: 'Make room for a proper pause.',
+    body: 'Thoughtful combinations of treatments and little luxuries, brought together for an unhurried reset.',
+    image: 'https://images.unsplash.com/photo-1519823551278-64ac92734fb1?auto=format&fit=crop&w=1100&q=85',
+    alt: 'A warm, calm spa treatment room',
+    tag: 'RECONNECT'
+  },
+  {
+    number: '04',
+    title: 'Couples & groups',
+    note: 'Good company. Even better downtime.',
+    body: 'Shared pamper experiences for two or more, arranged around your stay, celebration or special occasion.',
+    image: 'https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=1100&q=85',
+    alt: 'A calming spa treatment prepared with towels and oils',
+    tag: 'SHARE'
+  }
 ]
 
-const categories = ['All treatments', 'Massages', 'Facials', 'Body rituals', 'Aromatherapy']
-const menuOpen = ref(false)
-const activeCategory = ref('All treatments')
-const selectedId = ref('slow-touch')
-const bookingOpen = ref(false)
-const bookingSent = ref(false)
-const guestName = ref('')
-const guestEmail = ref('')
-const selectedDate = ref('')
-const selectedTime = ref('10:30')
-const includeTea = ref(true)
-const note = ref('')
-const toast = ref('')
-const showSteamIntro = ref(true)
+const steps = [
+  { number: '01', title: 'Tell us what you have in mind', text: 'Send a WhatsApp with your dates, location and the kind of experience you are after.' },
+  { number: '02', title: 'We shape your spa time', text: 'We will talk through suitable treatments, group arrangements and the details for your stay.' },
+  { number: '03', title: 'Settle in. We come to you.', text: 'Your chosen space becomes your own little retreat. No travel, no rushing, just time to unwind.' }
+]
 
-onMounted(() => {
-  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-  const alreadySeen = sessionStorage.getItem('soma-steam-intro-seen') === '1'
-
-  if (reducedMotion || alreadySeen) {
-    showSteamIntro.value = false
-    return
+const faqs = [
+  {
+    question: 'Where does Healing Touch travel?',
+    answer: 'Healing Touch is based in Paternoster and serves the surrounding West Coast. Send your accommodation or location through WhatsApp and Marissa can confirm whether your area can be accommodated.'
+  },
+  {
+    question: 'Where can a treatment take place?',
+    answer: 'The mobile spa can be arranged at your guesthouse, hotel, holiday home or private retreat. Your own space becomes the setting for your treatment.'
+  },
+  {
+    question: 'Can I arrange a couples or group experience?',
+    answer: 'Yes. Couples and pamper experiences for groups are part of the offering. Get in touch with your group size, occasion and preferred date so the details can be discussed.'
+  },
+  {
+    question: 'How do I see the treatment menu and current prices?',
+    answer: 'Message Marissa directly for the latest treatment menu, pricing and availability. This website intentionally directs enquiries to the spa so you receive current information.'
   }
+]
 
-  sessionStorage.setItem('soma-steam-intro-seen', '1')
-  window.setTimeout(() => {
-    showSteamIntro.value = false
-  }, 2800)
-})
+function whatsappLink(topic = 'a mobile spa experience') {
+  const message = `Hi Marissa, I’m interested in ${topic}. Please share the current menu, pricing and availability. My location is: `
+  return `https://wa.me/27621315904?text=${encodeURIComponent(message)}`
+}
 
-const visibleTreatments = computed(() =>
-  activeCategory.value === 'All treatments'
-    ? treatments
-    : treatments.filter(treatment => treatment.category === activeCategory.value)
-)
-const selectedTreatment = computed(() =>
-  treatments.find(treatment => treatment.id === selectedId.value) ?? treatments[0]
-)
-const total = computed(() => selectedTreatment.value.price + (includeTea.value ? 85 : 0))
-
-function selectCategory(category: string) {
-  activeCategory.value = category
-  const first = category === 'All treatments'
-    ? treatments[0]
-    : treatments.find(treatment => treatment.category === category)
-  if (first) selectedId.value = first.id
-  note.value = ''
-}
-function selectTreatment(id: string) {
-  selectedId.value = id
-  note.value = ''
-}
-function openBooking(id?: string) {
-  if (id) selectedId.value = id
-  bookingSent.value = false
-  menuOpen.value = false
-  bookingOpen.value = true
-}
-function submitBooking() {
-  if (!guestName.value.trim() || !guestEmail.value.trim() || !selectedDate.value) {
-    toast.value = 'Add your name, email and a date to continue.'
-    window.setTimeout(() => { toast.value = '' }, 2600)
-    return
-  }
-  bookingSent.value = true
-}
-function closeBooking() {
-  bookingOpen.value = false
+function toggleQuestion(index: number) {
+  openQuestion.value = openQuestion.value === index ? null : index
 }
 </script>
 
 <template>
-  <div class="soma">
-    <Transition name="steam-intro">
-      <div v-if="showSteamIntro" class="steam-intro" aria-hidden="true">
-        <div class="loader-orb">
-          <span class="loader-steam loader-steam-one"></span>
-          <span class="loader-steam loader-steam-two"></span>
-          <span class="loader-steam loader-steam-three"></span>
-          <span class="loader-bowl"></span>
-        </div>
-        <div class="steam-intro-brand">
-          <span class="steam-orbit">◉</span>
-          <strong>SŌMA</strong>
-          <small>TAKE A BREATH. SETTLE IN.</small>
-        </div>
-        <span class="steam-intro-index">BODY & BATH STUDIO · CAPE TOWN</span>
-      </div>
-    </Transition>
-    <header class="topbar">
-      <a class="wordmark" href="#home" aria-label="SŌMA home">
-        <span class="brand-orbit">◉</span>
-        <span class="brand-type">SŌMA<small>BODY & BATH STUDIO</small></span>
+  <div class="healing-site">
+    <header class="site-header">
+      <a class="brand" href="#home" aria-label="Healing Touch Spa and Wellness home" @click="menuOpen = false">
+        <span class="brand-mark"><span>H</span><i></i><span>T</span></span>
+        <span class="brand-wording">
+          <strong>HEALING TOUCH</strong>
+          <small>SPA &amp; WELLNESS</small>
+        </span>
       </a>
-      <button class="mobile-menu-toggle" type="button" :aria-expanded="menuOpen" aria-controls="soma-navigation" :aria-label="menuOpen ? 'Close navigation' : 'Open navigation'" @click="menuOpen = !menuOpen">
-        <X v-if="menuOpen" :size="21"/><Menu v-else :size="21"/>
+
+      <button class="menu-toggle" type="button" :aria-expanded="menuOpen" aria-controls="main-nav" :aria-label="menuOpen ? 'Close navigation' : 'Open navigation'" @click="menuOpen = !menuOpen">
+        <X v-if="menuOpen" :size="20" />
+        <Menu v-else :size="20" />
       </button>
-      <nav id="soma-navigation" class="main-navigation" :class="{ 'nav-open': menuOpen }" aria-label="Main navigation">
-        <a href="#treatments" @click="menuOpen = false">Treatments</a>
-        <a href="#approach" @click="menuOpen = false">The approach</a>
-        <a href="#bathhouse" @click="menuOpen = false">The bathhouse</a>
-        <button class="mobile-nav-book" type="button" @click="openBooking()">Book a session <ArrowUpRight :size="15"/></button>
+
+      <nav id="main-nav" class="main-nav" :class="{ 'is-open': menuOpen }" aria-label="Main navigation">
+        <a href="#rituals" @click="menuOpen = false">Treatments</a>
+        <a href="#experience" @click="menuOpen = false">How it works</a>
+        <a href="#occasions" @click="menuOpen = false">Group experiences</a>
+        <a href="#marissa" @click="menuOpen = false">Meet Marissa</a>
+        <a class="nav-contact" :href="whatsappLink('a spa booking')" target="_blank" rel="noreferrer" @click="menuOpen = false">Enquire on WhatsApp <ArrowUpRight :size="15" /></a>
       </nav>
-      <button class="topbar-book" type="button" @click="openBooking()">Book a session <ArrowUpRight :size="16"/></button>
     </header>
 
     <main>
-      <section id="home" class="hero hero-waterfall">
-        <div class="hero-copy waterfall-copy">
-          <span class="eyebrow"><i></i> CAPE TOWN · BODY & BATH STUDIO</span>
-          <p class="hero-index">A SANCTUARY SHAPED BY WATER</p>
-          <h1>Let the noise<br/><em>fall away.</em></h1>
-          <p class="hero-description">A living cascade, restorative touch and slow rituals. Step out of the rush and return to yourself.</p>
+      <section id="home" class="hero">
+        <div class="hero-image" aria-hidden="true">
+          <img
+            src="https://b-cdn.springnest.com/media/img/zo/marion_lubitz_-_farr_out_-_activites_-_healing_touch_1.jpg?width=1600"
+            alt=""
+            fetchpriority="high"
+          />
+        </div>
+        <div class="hero-shade"></div>
+        <div class="hero-orbit hero-orbit-one"></div>
+        <div class="hero-orbit hero-orbit-two"></div>
+        <div class="hero-content">
+          <p class="eyebrow light-eyebrow"><span></span> PATER NOSTER · WEST COAST</p>
+          <p class="hero-overline">YOUR PLACE. YOUR PACE. OUR SPA.</p>
+          <h1>The spa<br/>comes <em>to you.</em></h1>
+          <p class="hero-intro">A little breathing room, wherever you are. Beautifully considered spa treatments brought to your guesthouse, holiday home or private retreat.</p>
           <div class="hero-actions">
-            <a class="primary-button" href="#treatments">Enter the bathhouse <ArrowUpRight :size="17"/></a>
-            <span class="hero-duration">45—90 MINUTES<br/>YOUR TIME, UNRUSHED</span>
+            <a class="button button-light" :href="whatsappLink('a treatment at my accommodation')" target="_blank" rel="noreferrer">Plan your spa time <ArrowUpRight :size="17" /></a>
+            <a class="text-link text-link-light" href="#rituals">Explore the experience <span>↓</span></a>
           </div>
         </div>
-
-        <div class="hero-visual waterfall-visual" aria-hidden="true">
-          <div class="hero-photo waterfall-photo">
-            <img src="/soma-waterfall-hero.webp" alt="" fetchpriority="high" decoding="async"/>
-          </div>
-          <div class="waterfall-flow waterfall-flow-one"></div>
-          <div class="waterfall-flow waterfall-flow-two"></div>
-          <div class="waterfall-mist"></div>
-          <div class="waterfall-waterline"></div>
-          <span class="waterfall-side-note">WATER IN MOTION · SŌMA / 03</span>
+        <div class="hero-caption">
+          <span>HEALING TOUCH SPA &amp; WELLNESS</span>
+          <span>BRINGING THE SPA TO YOU</span>
         </div>
-
-        <div class="hero-bottom">
-          <span>FOLLOW THE SOUND. FIND YOUR QUIET.</span>
-          <span>33°55' S — 18°25' E</span>
-        </div>
+        <div class="hero-stamp"><span>TAKE</span><b>A</b><span>MOMENT</span><i>✳</i></div>
       </section>
 
-      <div class="ticker" aria-label="SŌMA: slow down, tune in, come back to yourself">
-        <div class="ticker-track"><span>SLOW DOWN <b>✳</b> TUNE IN <b>✳</b> COME BACK TO YOU <b>✳</b> STAY A LITTLE <b>✳</b> </span><span aria-hidden="true">SLOW DOWN <b>✳</b> TUNE IN <b>✳</b> COME BACK TO YOU <b>✳</b> STAY A LITTLE <b>✳</b> </span></div>
-      </div>
-
-      <section id="approach" class="approach">
-        <div class="approach-number">01 / THE SŌMA METHOD</div>
-        <div class="approach-main">
-          <h2>Rest isn't<br/>a reward.<br/><em>It's a rhythm.</em></h2>
-          <div class="approach-copy">
-            <p>Somewhere between the first deep breath and the last warm towel, the noise starts to fall away.</p>
-            <p>SŌMA is a place to reset your pace. Come for the treatment. Leave with a little more room in your day.</p>
-            <a href="#treatments" class="text-link">Find your treatment <ArrowUpRight :size="16"/></a>
+      <section class="welcome section-pad">
+        <div class="welcome-label"><span class="section-index">01 / THE MOBILE SPA</span><span class="tiny-flower">✳</span></div>
+        <div class="welcome-content">
+          <p class="eyebrow"><span></span> A CHANGE OF SCENERY. A CHANGE OF PACE.</p>
+          <h2>All the lovely<br/>parts of a spa day.<br/><em>None of the going.</em></h2>
+          <div class="welcome-aside">
+            <p>Leave the drive, the traffic and the to-do list behind. Healing Touch brings the treatment, the touch and the atmosphere to the place you are already calling home.</p>
+            <p>Whether you are away for a weekend, planning a little celebration or simply in need of time for yourself, your reset can happen right where you are.</p>
+            <a class="underlined-link" href="#experience">A closer look at how it works <ArrowUpRight :size="16" /></a>
           </div>
         </div>
-        <div class="approach-bottom"><span>LESS RUSH. MORE FEELING.</span><span>BUILT AROUND YOU, NEVER THE CLOCK.</span></div>
+        <div class="welcome-foot"><span>01 — SLOW DOWN</span><span>02 — SETTLE IN</span><span>03 — FEEL THE DIFFERENCE</span></div>
       </section>
 
-      <section id="treatments" class="treatments">
+      <section id="rituals" class="rituals section-pad">
         <div class="section-heading">
-          <div><span class="eyebrow"><i></i> 02 / THE TREATMENT MENU</span><h2>Pick your<br/><em>kind of care.</em></h2></div>
-          <p>Massage, skin, body or scent.<br/>Start with what you came for.</p>
-        </div>
-
-        <div class="category-bar" role="tablist" aria-label="Treatment categories">
-          <button v-for="category in categories" :key="category" type="button" :class="{active: activeCategory === category}" @click="selectCategory(category)" role="tab" :aria-selected="activeCategory === category">{{ category }}</button>
-        </div>
-
-        <div class="treatment-feature">
-          <div class="feature-photo">
-            <Transition name="steam-image" mode="out-in">
-              <img :key="selectedTreatment.id" :src="selectedTreatment.image" :alt="selectedTreatment.name"/>
-            </Transition>
-            <div class="feature-steam" aria-hidden="true"></div>
-            <span class="feature-photo-index">SŌMA / {{ String(treatments.findIndex(t => t.id === selectedTreatment.id) + 1).padStart(2, '0') }}</span>
-            <span class="feature-photo-label">{{ selectedTreatment.ingredient }}</span>
+          <div>
+            <p class="eyebrow"><span></span> FIND YOUR KIND OF PAUSE</p>
+            <h2>Care that meets<br/><em>you where you are.</em></h2>
           </div>
-          <article class="feature-detail">
-            <div class="feature-topline"><span>{{ selectedTreatment.category }}</span><span><Clock3 :size="14"/> {{ selectedTreatment.duration }}</span></div>
-            <span class="feature-kicker">THE ONE YOU'RE LOOKING AT</span>
-            <h3>{{ selectedTreatment.name }}</h3>
-            <p class="feature-subtitle">{{ selectedTreatment.subtitle }}</p>
-            <p class="feature-description">{{ selectedTreatment.description }}</p>
-            <button class="detail-more" type="button" @click="note = note === selectedTreatment.id ? '' : selectedTreatment.id">
-              <span>{{ note === selectedTreatment.id ? 'A little less' : 'What happens in this treatment' }}</span><Plus :size="17" :class="{turned: note === selectedTreatment.id}"/>
-            </button>
-            <Transition name="note"><p v-if="note === selectedTreatment.id" class="detail-expanded">{{ selectedTreatment.detail }}</p></Transition>
-            <div class="feature-bottom"><div class="feature-price"><strong>R{{ selectedTreatment.price }}</strong><small>PER PERSON</small></div><button class="feature-book" type="button" @click="openBooking(selectedTreatment.id)">Choose this <ArrowUpRight :size="16"/></button></div>
+          <p class="section-heading-note">From a quiet moment alone to a shared afternoon of pampering, let's make your time away feel even better.</p>
+        </div>
+
+        <div class="treatment-grid">
+          <article v-for="(item, index) in treatmentGroups" :key="item.number" class="treatment-card" :class="`treatment-card-${index + 1}`">
+            <div class="treatment-image">
+              <img :src="item.image" :alt="item.alt" loading="lazy" />
+              <span class="image-index">{{ item.number }}</span>
+              <span class="image-tag">{{ item.tag }}</span>
+            </div>
+            <div class="treatment-info">
+              <p class="treatment-note">{{ item.note }}</p>
+              <h3>{{ item.title }}</h3>
+              <p>{{ item.body }}</p>
+              <a :href="whatsappLink(item.title.toLowerCase())" target="_blank" rel="noreferrer" :aria-label="`Enquire about ${item.title}`">Ask about this <ArrowUpRight :size="16" /></a>
+            </div>
           </article>
         </div>
-
-        <div class="treatment-list">
-          <button v-for="(treatment, index) in visibleTreatments" :key="treatment.id" type="button" :class="{active: selectedId === treatment.id}" @click="selectTreatment(treatment.id)">
-            <span class="list-number">0{{ index + 1 }}</span>
-            <span class="list-name">{{ treatment.name }}<small>{{ treatment.subtitle }}</small></span>
-            <span class="list-time">{{ treatment.duration }}</span>
-            <span class="list-price">R{{ treatment.price }}</span>
-            <span class="list-arrow"><ArrowUpRight :size="17"/></span>
-          </button>
-          <div v-if="!visibleTreatments.length" class="empty-treatments">More treatments are on their way. Please check back soon.</div>
-        </div>
-        <p class="menu-footnote">Treatments and prices shown are illustrative concept content and can be replaced with the confirmed SŌMA service menu.</p>
+        <div class="menu-note"><span>✳</span> Ask Marissa for the latest treatment menu, pricing and availability.</div>
       </section>
 
-      <section id="bathhouse" class="bathhouse">
-        <div class="bathhouse-image">
-          <img src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=1800&q=90" alt="Calm modern spa pool and lounge area"/>
-          <span>THE BATHHOUSE / CAPE TOWN</span>
+      <section id="occasions" class="occasions">
+        <div class="occasion-image">
+          <img src="https://afriquedusud-decouverte.com/wp-content/uploads/2018/11/paternoster-village-afrique-du-sud-decouverte.jpg" alt="Whitewashed coastal cottages overlooking the sea in Paternoster" loading="lazy" />
+          <span class="occasion-image-label">THE WEST COAST, AT YOUR OWN PACE</span>
         </div>
-        <div class="bathhouse-copy">
-          <span class="eyebrow"><i></i> 03 / THE SPACE BETWEEN</span>
-          <h2>A good soak<br/>changes the<br/><em>whole day.</em></h2>
-          <p>Think of this as your permission slip to pause. Step out of the noise, let the warmth do its thing and take your time coming back.</p>
-          <div class="bathhouse-details"><span><b>01</b> WARMTH</span><span><b>02</b> WATER</span><span><b>03</b> STILLNESS</span></div>
+        <div class="occasion-copy">
+          <p class="eyebrow"><span></span> GOOD COMPANY. GOOD REASONS TO PAUSE.</p>
+          <h2>Make a day<br/>of <em>being together.</em></h2>
+          <p>Some moments deserve more than a dinner reservation. Bring a little extra care to a birthday, a girls' weekend, a bridal gathering or a family escape.</p>
+          <div class="occasion-list">
+            <span><i>✳</i> Birthdays &amp; celebrations</span>
+            <span><i>✳</i> Girls' weekends &amp; bridal parties</span>
+            <span><i>✳</i> Couples &amp; family getaways</span>
+            <span><i>✳</i> Corporate wellness moments</span>
+          </div>
+          <a class="button button-dark" :href="whatsappLink('a group pamper experience')" target="_blank" rel="noreferrer">Create your group experience <ArrowUpRight :size="17" /></a>
+          <small>Tell us the occasion, group size and where you're staying. We'll take it from there.</small>
         </div>
       </section>
 
-      <section class="closing">
-        <div class="closing-orbit" aria-hidden="true">SŌMA <span>✳</span> SŌMA <span>✳</span></div>
-        <span class="eyebrow"><i></i> YOUR TIME IS YOURS</span>
-        <h2>Make a little<br/><em>room for you.</em></h2>
-        <p>Choose a treatment. Leave the rest of the day outside.</p>
-        <button class="closing-button" type="button" @click="openBooking()">Book a session <ArrowUpRight :size="17"/></button>
-        <span class="closing-note">GOOD THINGS TAKE TIME.</span>
+      <section id="experience" class="experience section-pad">
+        <div class="experience-heading">
+          <p class="eyebrow"><span></span> EASY DOES IT</p>
+          <h2>Your retreat.<br/><em>Our little ritual.</em></h2>
+          <p>No travelling across town. No rushing to get there. Just a few simple steps to make space for yourself.</p>
+        </div>
+        <div class="steps-list">
+          <article v-for="step in steps" :key="step.number" class="step">
+            <span class="step-number">{{ step.number }}</span>
+            <div><h3>{{ step.title }}</h3><p>{{ step.text }}</p></div>
+            <span class="step-spark">✳</span>
+          </article>
+          <a class="step-cta" :href="whatsappLink('a mobile spa appointment')" target="_blank" rel="noreferrer">Start with a message <ArrowUpRight :size="17" /></a>
+        </div>
+      </section>
+
+      <section id="marissa" class="meet-section">
+        <div class="meet-photo">
+          <img src="https://b-cdn.springnest.com/media/img/zo/marion_lubitz_-_farr_out_-_activites_-_healing_touch_1.jpg?width=1100" alt="A Healing Touch therapist preparing a relaxing outdoor treatment" loading="lazy" />
+          <span class="meet-photo-note">A PERSONAL TOUCH, EVERY TIME</span>
+        </div>
+        <div class="meet-copy">
+          <p class="eyebrow"><span></span> THE PERSON BEHIND THE PAUSE</p>
+          <h2>Meet <em>Marissa.</em></h2>
+          <p>Healing Touch is led by Marissa, a qualified therapist whose work brings professional spa care into the comfort of your own space.</p>
+          <p>With ITEC, CIDESCO and SAAHSP diplomas, she brings a considered, personal approach to every treatment — so you can settle in and enjoy the moment.</p>
+          <div class="credentials"><span>ITEC</span><span>CIDESCO</span><span>SAAHSP</span></div>
+          <a class="underlined-link" :href="whatsappLink('a treatment with Marissa')" target="_blank" rel="noreferrer">Say hello to Marissa <ArrowUpRight :size="16" /></a>
+        </div>
+      </section>
+
+      <section class="faq-section section-pad" id="faq">
+        <div class="faq-heading">
+          <p class="eyebrow"><span></span> A FEW USEFUL THINGS</p>
+          <h2>Before you<br/><em>settle in.</em></h2>
+          <p>Something on your mind? Here are a few details to help you plan your time.</p>
+        </div>
+        <div class="faq-list">
+          <article v-for="(faq, index) in faqs" :key="faq.question" class="faq-item" :class="{ 'faq-open': openQuestion === index }">
+            <button type="button" :aria-expanded="openQuestion === index" @click="toggleQuestion(index)">
+              <span><i>0{{ index + 1 }}</i>{{ faq.question }}</span>
+              <ChevronDown :size="19" />
+            </button>
+            <Transition name="faq">
+              <p v-if="openQuestion === index">{{ faq.answer }}</p>
+            </Transition>
+          </article>
+        </div>
+      </section>
+
+      <section class="contact-banner">
+        <div class="contact-decoration">HT <span>✳</span> HT</div>
+        <p class="eyebrow light-eyebrow"><span></span> YOUR TIME IS WAITING</p>
+        <h2>Let's bring a little<br/><em>wellness to you.</em></h2>
+        <p>Tell us where you are and what kind of pause you need. We'll help you plan the rest.</p>
+        <a class="button button-light" :href="whatsappLink('a spa experience at my accommodation')" target="_blank" rel="noreferrer">Chat to Marissa on WhatsApp <ArrowUpRight :size="17" /></a>
+        <span class="contact-small">WHATSAPP IS OUR PREFERRED WAY TO CHAT</span>
       </section>
     </main>
 
-    <footer class="footer">
-      <a class="footer-wordmark" href="#home">SŌMA<span>◉</span></a>
-      <span>BODY & BATH STUDIO · CAPE TOWN</span>
-      <span>TAKE THE LONG WAY BACK TO YOU.</span>
-      <a href="#home" class="back-top">BACK TO TOP ↑</a>
+    <footer class="site-footer">
+      <a class="footer-brand" href="#home"><span class="brand-mark"><span>H</span><i></i><span>T</span></span><span>HEALING TOUCH<small>SPA &amp; WELLNESS</small></span></a>
+      <div class="footer-location"><span>BASED IN PATER NOSTER</span><strong>Serving the surrounding West Coast</strong></div>
+      <div class="footer-contact"><a href="tel:+27621315904">+27 62 131 5904</a><a href="mailto:info@healingtouchmobilespa.co.za">info@healingtouchmobilespa.co.za</a></div>
+      <a class="footer-top" href="#home">BACK TO THE TOP ↑</a>
+      <div class="footer-bottom"><span>© {{ new Date().getFullYear() }} HEALING TOUCH SPA &amp; WELLNESS</span><span>BRINGING THE SPA TO YOU.</span><span>PATER NOSTER · SOUTH AFRICA</span></div>
     </footer>
 
-    <Transition name="drawer">
-      <div v-if="bookingOpen" class="booking-overlay" @click.self="closeBooking">
-        <aside class="booking-panel" aria-label="Booking preview">
-          <div class="booking-head"><span class="eyebrow"><i></i> YOUR TIME AT SŌMA</span><button class="close-button" type="button" @click="closeBooking" aria-label="Close booking"><X/></button></div>
-          <template v-if="!bookingSent">
-            <span class="booking-step">SESSION REQUEST / 01</span>
-            <h2>Let's make<br/><em>some time.</em></h2>
-            <p class="booking-intro">Choose your treatment and a time that feels right.</p>
-            <label class="field-label">YOUR TREATMENT</label>
-            <div class="booking-selected"><img :src="selectedTreatment.image" :alt="selectedTreatment.name"/><span><b>{{ selectedTreatment.name }}</b><small>{{ selectedTreatment.duration }} · R{{ selectedTreatment.price }}</small></span><Check :size="17"/></div>
-            <label class="field-label" for="booking-date">DATE & TIME</label>
-            <div class="booking-fields"><input id="booking-date" v-model="selectedDate" type="date" :min="new Date().toISOString().slice(0,10)"/><select v-model="selectedTime"><option>09:00</option><option>10:30</option><option>12:00</option><option>13:30</option><option>15:00</option><option>16:30</option></select></div>
-            <label class="tea-option"><input v-model="includeTea" type="checkbox"/><span><b>Stay for something refreshing</b><small>A cold citrus water after your treatment</small></span><strong>+ R85</strong></label>
-            <label class="field-label" for="guest-name">YOUR DETAILS</label>
-            <input id="guest-name" v-model="guestName" class="booking-input" autocomplete="name" placeholder="Your name"/>
-            <input v-model="guestEmail" class="booking-input" type="email" autocomplete="email" placeholder="Email address"/>
-            <div class="booking-total"><span>ESTIMATED TOTAL</span><b>R{{ total }}</b></div>
-            <button class="submit-booking" type="button" @click="submitBooking">Send a booking request <ArrowUpRight :size="16"/></button>
-            <small class="preview-note">This is a front-end booking preview. Live availability, confirmations and payments are not connected yet.</small>
-          </template>
-          <div v-else class="booking-success"><span>◉</span><small>SESSION REQUEST / RECEIVED</small><h2>We'll keep<br/><em>a place for you.</em></h2><p>Thank you, {{ guestName }}. Your request for {{ selectedTreatment.name }} on {{ selectedDate }} at {{ selectedTime }} has been captured in this preview.</p><button class="submit-booking" type="button" @click="closeBooking">Back to SŌMA <ArrowUpRight :size="16"/></button></div>
-        </aside>
-      </div>
-    </Transition>
-    <Transition name="toast"><div v-if="toast" class="toast-message" role="status">{{ toast }}</div></Transition>
+    <a class="floating-whatsapp" :href="whatsappLink('a mobile spa booking')" target="_blank" rel="noreferrer" aria-label="Contact Healing Touch on WhatsApp">
+      <span>LET'S CHAT</span><ArrowUpRight :size="18" />
+    </a>
   </div>
 </template>
