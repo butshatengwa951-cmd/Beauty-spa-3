@@ -872,3 +872,14 @@ img { display: block; width: 100%; }
 .growing-plant:focus-visible { outline-offset: 8px; border-radius: 50%; }
 .growing-plant:active { transform: scale(.96); }
 @media (max-width: 700px) { .services-section::before { left: -38px; opacity: .25; } .treatments-section::after { right: -55px; opacity: .22; } .day-spa-section::before, .contact-section::after { opacity: .18; } }
+/* A little rose at the top of the growing plant */
+.rose-bloom { opacity: 0; transform: scale(.08) rotate(-18deg); transform-origin: 50% 85%; }
+.rose-petal { stroke: #c90070; stroke-width: 1.1; stroke-linejoin: round; }
+.petal-back { fill: #e94b98; }
+.petal-left { fill: #f28ab9; }
+.petal-right { fill: #d92b83; }
+.petal-front { fill: #f7a7c8; }
+.petal-cup { fill: #ec6ba8; }
+.rose-core { fill: #a9005e; stroke: #f7bfd5; stroke-width: 1; }
+.growing-plant.is-growing .rose-bloom { opacity: 1; transform: scale(1) rotate(0); transition: transform .9s 1.7s cubic-bezier(.2,.8,.2,1), opacity .45s 1.7s; }
+.growing-plant:not(.is-growing) .rose-bloom { transition: transform .25s ease, opacity .2s ease; }
