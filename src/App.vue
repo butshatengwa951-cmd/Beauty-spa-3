@@ -102,8 +102,7 @@ function selectCategory(id: string) {
     <div class="announcement"><span>THE HEALING TOUCH</span><i>✳</i><span>MOBILE MASSAGE THERAPIST</span><i>✳</i><span>TIME TO EXHALE</span></div>
     <header class="site-header">
       <a class="brand" href="#home" aria-label="The Healing Touch home" @click="menuOpen = false">
-        <span class="brand-symbol"><Flower2 :size="25" stroke-width="1.2" /></span>
-        <span class="brand-name">The Healing Touch<small>MOBILE MASSAGE THERAPIST</small></span>
+        <img class="brand-logo" src="/healing-touch-logo.svg" alt="The Healing Touch Mobile Massage Therapist" />
       </a>
       <button class="menu-toggle" type="button" :aria-expanded="menuOpen" aria-label="Toggle navigation" @click="menuOpen = !menuOpen">
         <X v-if="menuOpen" :size="21" /><Menu v-else :size="21" />
@@ -219,7 +218,7 @@ function selectCategory(id: string) {
     </main>
 
     <footer class="site-footer">
-      <a class="footer-brand" href="#home"><span class="brand-symbol"><Flower2 :size="24" stroke-width="1.2" /></span><span class="brand-name">The Healing Touch<small>MOBILE MASSAGE THERAPIST</small></span></a>
+      <a class="footer-brand" href="#home"><img class="brand-logo" src="/healing-touch-logo.svg" alt="The Healing Touch Mobile Massage Therapist" /></a>
       <span class="footer-note">A moment of care, made just for you.</span>
       <a href="#home" class="back-top">BACK TO TOP ↑</a>
       <div class="footer-bottom"><span>© {{ new Date().getFullYear() }} THE HEALING TOUCH</span><span>MADE WITH CARE</span></div>
