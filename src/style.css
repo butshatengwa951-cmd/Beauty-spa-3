@@ -16,3 +16,45 @@
 @media(max-width:620px){.announcement{gap:9px;font-size:6px;letter-spacing:.12em}.site-header{height:78px;padding-inline:20px}.brand-symbol{width:38px;height:38px}.brand-name{font-size:20px}.main-nav{top:72px}.hero{display:flex;flex-direction:column;align-items:stretch;padding:45px 23px 60px;min-height:0}.hero-copy{padding:10px 0 35px}.hero-copy .eyebrow{margin-bottom:28px;font-size:8px}.hero h1{font-size:clamp(70px,16vw,100px)}.hero-intro{font-size:11px}.hero-actions{align-items:flex-start;flex-direction:column;gap:18px}.hero-image{height:420px;margin:0 8px 0 22px;border-radius:48% 48% 5px 5px}.hero-orbit{right:12%;bottom:20px;width:65px;height:65px}.intro-section{padding:85px 23px}.intro-section h2{font-size:clamp(48px,11vw,70px)}.intro-rule{gap:9px;font-size:6px}.intro-rule i{width:28px}.feature-strip{grid-template-columns:1fr}.feature-photo{height:380px;border-radius:0 0 38% 0}.feature-copy{padding:60px 25px 75px}.feature-number{margin-bottom:35px}.feature-copy h2{font-size:57px}.treatments-section{padding:80px 22px}.treatments-heading{display:block}.treatments-heading h2{font-size:clamp(58px,13vw,78px)}.treatments-heading>p{margin-top:22px}.category-bar{margin:35px 0 25px;flex-wrap:nowrap;overflow-x:auto;padding-bottom:15px}.category-bar button{white-space:nowrap;flex:0 0 auto}.menu-layout{display:block}.menu-aside{min-height:120px}.menu-aside>strong{font-size:28px}.aside-flower{right:10px;left:auto;bottom:0;font-size:50px}.group-heading{min-height:80px;grid-template-columns:32px 1fr 20px;gap:8px}.group-title-wrap strong{font-size:24px}.group-content{padding-left:0}.treatment-row{gap:10px}.treatment-row strong{font-size:9px}.treatment-prices{max-width:52%;gap:6px;align-content:flex-start}.treatment-prices span{font-size:8px}.menu-footnote{margin-left:0}.day-spa-section{grid-template-columns:1fr}.day-spa-image{min-height:370px;height:370px;border-radius:0 35% 0 0}.day-spa-copy{padding:65px 25px 75px}.day-spa-copy h2{font-size:70px}.personal-section{grid-template-columns:1fr}.personal-copy{padding:70px 25px}.personal-copy h2{font-size:65px}.personal-image{min-height:380px;height:380px;border-radius:38% 0 0 0}.contact-section{padding:85px 22px}.contact-section h2{font-size:78px}.contact-details{grid-template-columns:1fr;gap:22px;margin-top:48px}.contact-details>a{justify-content:flex-start;max-width:280px;margin:auto;width:100%}.site-footer{grid-template-columns:1fr auto;padding:30px 22px 20px}.footer-note{grid-column:1/-1;grid-row:2}.back-top{grid-column:2;grid-row:1}.footer-bottom{font-size:6px}.floating-contact{right:13px;bottom:13px;min-height:44px;padding-inline:14px}}
 @media(max-width:360px){.brand-name{font-size:18px}.hero h1{font-size:66px}.hero-image{height:350px}.contact-section h2{font-size:68px}.treatment-row{flex-direction:column}.treatment-prices{max-width:100%;justify-content:flex-start}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+
+/* Original Healing Touch butterfly wordmark, extracted from the supplied brochure */
+.brand-logo {
+  display: block;
+  width: auto;
+  height: 76px;
+  max-width: min(235px, 30vw);
+  object-fit: contain;
+  object-position: left center;
+}
+
+.footer-brand .brand-logo {
+  height: 70px;
+  max-width: 225px;
+}
+
+@media (max-width: 900px) {
+  .brand-logo {
+    height: 70px;
+    max-width: 220px;
+  }
+}
+
+@media (max-width: 620px) {
+  .brand-logo {
+    height: 64px;
+    max-width: 190px;
+  }
+
+  .footer-brand .brand-logo {
+    height: 62px;
+    max-width: 190px;
+  }
+}
+
+@media (max-width: 360px) {
+  .brand-logo {
+    height: 58px;
+    max-width: 172px;
+  }
+}
