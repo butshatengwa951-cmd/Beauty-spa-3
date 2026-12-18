@@ -1302,3 +1302,10 @@ img { display: block; width: 100%; }
   .services-section, .treatments-section, .day-spa-section,
   .personal-section, .contact-section { width: calc(100% - 18px); }
 }
+
+
+/* Lower the little 'so cute' prompt so it sits closer to the plant. */
+.plant-prompt { top: 39%; }
+@media (max-width: 700px) {
+  .plant-prompt { top: 34%; }
+}
