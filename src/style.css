@@ -1118,3 +1118,30 @@ img { display: block; width: 100%; }
 @media (prefers-reduced-motion: reduce) {
   .hero-girl-art { animation: none; }
 }
+
+
+/* Keep the illustrated portrait in the open space beside the hero photograph. */
+.hero-girl-art {
+  right: -18%;
+  bottom: 2%;
+  width: clamp(155px, 15vw, 190px);
+}
+@media (max-width: 1100px) and (min-width: 701px) {
+  .hero-girl-art {
+    right: -14%;
+    width: clamp(145px, 16vw, 175px);
+  }
+}
+@media (max-width: 700px) {
+  .hero-girl-art {
+    right: -13%;
+    bottom: 1%;
+    width: clamp(112px, 29vw, 145px);
+  }
+}
+@media (max-width: 420px) {
+  .hero-girl-art {
+    right: -12%;
+    width: 112px;
+  }
+}
