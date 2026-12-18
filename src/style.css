@@ -848,3 +848,86 @@ img { display: block; width: 100%; }
 .rose-core { fill: #a9005e; stroke: #f7bfd5; stroke-width: 1; }
 .growing-plant.is-growing .rose-bloom { opacity: 1; transform: scale(1) rotate(0); transition: transform .9s 1.7s cubic-bezier(.2,.8,.2,1), opacity .45s 1.7s; }
 .growing-plant:not(.is-growing) .rose-bloom { transition: transform .25s ease, opacity .2s ease; }
+
+/* Botanical ornaments: replace oversized background lettering with artwork. */
+.hero {
+  overflow: hidden;
+}
+.hero::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: 2%;
+  right: 32%;
+  width: clamp(210px, 27vw, 360px);
+  aspect-ratio: 1;
+  pointer-events: none;
+  opacity: .72;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 280 280'%3E%3Cg fill='%23f28ab9' fill-opacity='.13' stroke='%23ec0788' stroke-opacity='.38' stroke-width='1.6'%3E%3Cpath d='M140 126 C106 106 104 69 128 48 C153 59 160 94 140 126Z'/%3E%3Cpath d='M140 126 C106 106 104 69 128 48 C153 59 160 94 140 126Z' transform='rotate(72 140 126)'/%3E%3Cpath d='M140 126 C106 106 104 69 128 48 C153 59 160 94 140 126Z' transform='rotate(144 140 126)'/%3E%3Cpath d='M140 126 C106 106 104 69 128 48 C153 59 160 94 140 126Z' transform='rotate(216 140 126)'/%3E%3Cpath d='M140 126 C106 106 104 69 128 48 C153 59 160 94 140 126Z' transform='rotate(288 140 126)'/%3E%3C/g%3E%3Ccircle cx='140' cy='126' r='15' fill='%23fffbed' fill-opacity='.65' stroke='%23ae8058' stroke-opacity='.55'/%3E%3Ccircle cx='140' cy='126' r='5' fill='%23ec0788' fill-opacity='.35'/%3E%3Cpath d='M140 143 C139 174 154 193 178 211 M151 184 C177 170 197 178 203 197 C183 207 164 201 151 184Z M151 185 C129 177 111 187 109 207 C128 214 145 203 151 185Z' fill='%23f28ab9' fill-opacity='.18' stroke='%23ec0788' stroke-opacity='.35' stroke-width='1.5'/%3E%3Cg fill='%23ae8058' fill-opacity='.58'%3E%3Ccircle cx='54' cy='102' r='2.3'/%3E%3Ccircle cx='220' cy='75' r='2'/%3E%3Ccircle cx='227' cy='183' r='3'/%3E%3Ccircle cx='73' cy='218' r='2'/%3E%3C/g%3E%3C/svg%3E") center / contain no-repeat;
+  animation: ornament-drift 14s ease-in-out infinite alternate;
+}
+
+.about-copy {
+  isolation: isolate;
+}
+.about-copy::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: clamp(170px, 21vw, 270px);
+  height: clamp(190px, 24vw, 300px);
+  top: -25%;
+  right: -12%;
+  pointer-events: none;
+  opacity: .58;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 280'%3E%3Cpath d='M26 250 C70 207 93 166 119 107 C139 62 166 37 207 17' fill='none' stroke='%23ec0788' stroke-opacity='.36' stroke-width='2' stroke-linecap='round'/%3E%3Cg fill='%23f28ab9' fill-opacity='.2' stroke='%23ec0788' stroke-opacity='.4' stroke-width='1.4'%3E%3Cpath d='M82 184 C43 176 31 145 48 119 C77 126 92 153 82 184Z'/%3E%3Cpath d='M112 131 C107 94 132 71 164 78 C167 109 145 131 112 131Z'/%3E%3Cpath d='M143 81 C129 50 145 24 176 17 C193 44 176 70 143 81Z'/%3E%3Cpath d='M63 213 C38 190 10 198 5 225 C28 242 51 234 63 213Z'/%3E%3C/g%3E%3Cg fill='%23ae8058' fill-opacity='.62'%3E%3Ccircle cx='202' cy='54' r='3'/%3E%3Ccircle cx='30' cy='89' r='2'/%3E%3Ccircle cx='185' cy='202' r='2.5'/%3E%3C/g%3E%3C/svg%3E") center / contain no-repeat;
+  transform: rotate(8deg);
+}
+
+.section-heading {
+  position: relative;
+}
+.section-heading::after {
+  content: "";
+  position: absolute;
+  right: 1%;
+  top: -43px;
+  width: 112px;
+  height: 112px;
+  pointer-events: none;
+  opacity: .4;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Cg fill='%23f28ab9' fill-opacity='.2' stroke='%23ec0788' stroke-opacity='.48' stroke-width='1.4'%3E%3Cellipse cx='60' cy='25' rx='11' ry='21'/%3E%3Cellipse cx='60' cy='25' rx='11' ry='21' transform='rotate(72 60 60)'/%3E%3Cellipse cx='60' cy='25' rx='11' ry='21' transform='rotate(144 60 60)'/%3E%3Cellipse cx='60' cy='25' rx='11' ry='21' transform='rotate(216 60 60)'/%3E%3Cellipse cx='60' cy='25' rx='11' ry='21' transform='rotate(288 60 60)'/%3E%3C/g%3E%3Ccircle cx='60' cy='60' r='7' fill='%23ae8058' fill-opacity='.48'/%3C/svg%3E") center / contain no-repeat;
+  transform: rotate(12deg);
+}
+
+@keyframes ornament-drift {
+  from { transform: translate3d(0, 0, 0) rotate(-5deg); }
+  to { transform: translate3d(7px, -10px, 0) rotate(5deg); }
+}
+
+@media (max-width: 700px) {
+  .hero::after {
+    top: 38%;
+    right: -21%;
+    width: 230px;
+    opacity: .36;
+  }
+  .about-copy::before {
+    top: -22%;
+    right: -16%;
+    width: 165px;
+    height: 190px;
+    opacity: .34;
+  }
+  .section-heading::after {
+    right: -1%;
+    top: -22px;
+    width: 76px;
+    height: 76px;
+    opacity: .26;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero::after { animation: none; }
+}
+
