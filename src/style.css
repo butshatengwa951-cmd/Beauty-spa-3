@@ -1145,3 +1145,66 @@ img { display: block; width: 100%; }
     width: 112px;
   }
 }
+
+
+/* A little invitation to interact with the growing plant */
+.growing-plant { position: absolute; }
+.plant-prompt {
+  position: absolute;
+  z-index: 2;
+  top: 17%;
+  left: -46%;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 7px 12px 8px;
+  border: 1px solid rgba(218, 112, 151, .42);
+  border-radius: 999px 999px 999px 5px;
+  background: #fff9f7;
+  color: #c84f83;
+  font-family: var(--font-script, cursive);
+  font-size: clamp(15px, 1.5vw, 19px);
+  line-height: 1;
+  white-space: nowrap;
+  box-shadow: 0 5px 15px rgba(150, 83, 102, .1);
+  transform: rotate(-7deg);
+  animation: plant-prompt-float 2.8s ease-in-out infinite;
+  pointer-events: none;
+}
+.plant-prompt::after {
+  content: "";
+  position: absolute;
+  right: 10px;
+  bottom: -6px;
+  width: 10px;
+  height: 10px;
+  border-right: 1px solid rgba(218, 112, 151, .42);
+  border-bottom: 1px solid rgba(218, 112, 151, .42);
+  background: #fff9f7;
+  transform: rotate(45deg);
+}
+.plant-prompt-heart {
+  color: #e96f9e;
+  font-family: Georgia, serif;
+  font-size: 16px;
+}
+.growing-plant:hover .plant-prompt,
+.growing-plant:focus-visible .plant-prompt {
+  background: #fff0f5;
+  color: #b92f70;
+}
+@keyframes plant-prompt-float {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -5px; }
+}
+@media (max-width: 700px) {
+  .plant-prompt {
+    top: 12%;
+    left: -55%;
+    padding: 6px 10px 7px;
+    font-size: 15px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .plant-prompt { animation: none; }
+}
