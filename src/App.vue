@@ -328,7 +328,7 @@ async function toggleGroup(id: string, event: MouseEvent) {
       <section class="personal-section">
         <p class="eyebrow"><span></span> NEED HELP CHOOSING?</p>
         <h2>Ask Florie.</h2>
-        <a class="underlined-link" href="#contact">Ask Florie <ArrowUpRight :size="16" /></a>
+        <a class="underlined-link" href="tel:+27730952179">Ask Florie <ArrowUpRight :size="16" /></a>
       </section>
 
       <section id="contact" class="contact-section">
