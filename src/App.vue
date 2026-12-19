@@ -127,7 +127,7 @@ function toggleGroup(id: string) {
           <p class="hero-intro">Massage, beauty and body treatments, brought to you.</p>
           <div class="hero-actions">
             <a class="button button-dark" href="#treatments">Explore treatments <ArrowUpRight :size="17" /></a>
-            <a class="text-link" :href="whatsappLink('a massage or spa treatment')" target="_blank" rel="noreferrer">Enquire with Florie</a>
+            <a class="text-link" href="#contact">Enquire with Florie</a>
           </div>
           <div class="hero-note"><span>MOBILE MASSAGE & BEAUTY</span></div>
         </div>
@@ -305,8 +305,8 @@ function toggleGroup(id: string) {
           <p class="eyebrow"><span></span> MAKE A DAY OF IT</p>
           <h2>Take a little<br/><em>longer for you.</em></h2>
           
-          <div class="spa-day-card"><div><span>THE FULL DAY SPA</span><strong>R1,950</strong></div><p>1 hour hot stone massage · 1 hour facial · 1 hour pedicure</p><a :href="whatsappLink('the Full Day Spa')" target="_blank" rel="noreferrer">Enquire about this day <ArrowUpRight :size="14" /></a></div>
-          <div class="spa-day-card"><div><span>THE MINI DAY SPA</span><strong>R1,800</strong></div><p>1 hour deep tissue massage · 1 hour facial · 45 min body scrub / body wrap</p><a :href="whatsappLink('the Mini Day Spa')" target="_blank" rel="noreferrer">Enquire about this day <ArrowUpRight :size="14" /></a></div>
+          <div class="spa-day-card"><div><span>THE FULL DAY SPA</span><strong>R1,950</strong></div><p>1 hour hot stone massage · 1 hour facial · 1 hour pedicure</p><a href="#contact">Enquire about this day <ArrowUpRight :size="14" /></a></div>
+          <div class="spa-day-card"><div><span>THE MINI DAY SPA</span><strong>R1,800</strong></div><p>1 hour deep tissue massage · 1 hour facial · 45 min body scrub / body wrap</p><a href="#contact">Enquire about this day <ArrowUpRight :size="14" /></a></div>
           
         </div>
       </section>
@@ -314,7 +314,7 @@ function toggleGroup(id: string) {
       <section class="personal-section">
         <p class="eyebrow"><span></span> NEED HELP CHOOSING?</p>
         <h2>Ask Florie.</h2>
-        <a class="underlined-link" :href="whatsappLink('help choosing a treatment')" target="_blank" rel="noreferrer">Ask Florie <ArrowUpRight :size="16" /></a>
+        <a class="underlined-link" href="#contact">Ask Florie <ArrowUpRight :size="16" /></a>
       </section>
 
       <section id="contact" class="contact-section">
@@ -335,6 +335,5 @@ function toggleGroup(id: string) {
       <a href="#home" class="back-top">BACK TO TOP ↑</a>
       <div class="footer-bottom"><span>© {{ new Date().getFullYear() }} THE HEALING TOUCH</span><span>MADE WITH CARE</span></div>
     </footer>
-    <a class="floating-contact" :href="whatsappLink()" target="_blank" rel="noreferrer" aria-label="Enquire on WhatsApp"><span>ENQUIRE</span><ArrowUpRight :size="18" /></a>
   </div>
 </template>
