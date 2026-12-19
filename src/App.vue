@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, onMounted, onUnmounted, ref } from 'vue'
+import { computed, nextTick, onMounted, onUnmounted, ref } from 'vue'
 import { ArrowUpRight, ChevronDown, Menu, X, Phone, Mail, Search } from '@lucide/vue'
 
 type Treatment = { name: string; prices: string[]; note?: string }
@@ -7,7 +7,7 @@ type Group = { id: string; title: string; intro: string; treatments: Treatment[]
 
 const menuOpen = ref(false)
 const activeCategory = ref('all')
-const expandedGroup = ref('massages')
+const expandedGroups = ref<string[]>(['massages'])
 const searchTerm = ref('')
 const plantGrown = ref(false)
 
@@ -15,7 +15,7 @@ let revealObserver: IntersectionObserver | undefined
 
 onMounted(() => {
   const revealTargets = document.querySelectorAll(
-    '.about-image, .about-copy, .section-heading, .service-card, .treatments-heading, .menu-group, .day-spa-visual, .day-spa-copy, .personal-section > *, .contact-heading, .contact-details > a'
+    '.about-image, .about-copy, .section-heading, .service-card, .treatments-heading, .day-spa-visual, .day-spa-copy, .personal-section > *, .contact-heading, .contact-details > a'
   )
   revealTargets.forEach((element) => element.classList.add('scroll-reveal'))
 
@@ -95,10 +95,24 @@ function whatsappLink(topic = 'a treatment') {
 function selectCategory(id: string) {
   activeCategory.value = id
   searchTerm.value = ''
-  expandedGroup.value = id === 'all' ? 'massages' : id
+  expandedGroups.value = [id === 'all' ? 'massages' : id]
 }
-function toggleGroup(id: string) {
-  expandedGroup.value = expandedGroup.value === id ? '' : id
+async function toggleGroup(id: string, event: MouseEvent) {
+  const heading = event.currentTarget as HTMLElement
+  const topBefore = heading.getBoundingClientRect().top
+
+  expandedGroups.value = expandedGroups.value.includes(id)
+    ? expandedGroups.value.filter(groupId => groupId !== id)
+    : [...expandedGroups.value, id]
+
+  await nextTick()
+
+  // Keep the clicked heading in the same viewport position as its content expands.
+  const topAfter = heading.getBoundingClientRect().top
+  const scrollCorrection = topAfter - topBefore
+  if (Math.abs(scrollCorrection) > 1) {
+    window.scrollBy({ top: scrollCorrection, behavior: 'instant' })
+  }
 }
 </script>
 
@@ -282,12 +296,12 @@ function toggleGroup(id: string) {
         </div>
         <div class="menu-groups">
           <article v-for="group in visibleGroups" :key="group.id" class="menu-group">
-            <button class="group-heading" type="button" :aria-expanded="expandedGroup === group.id || activeCategory !== 'all' || !!searchTerm" @click="toggleGroup(group.id)">
+            <button class="group-heading" type="button" :aria-expanded="expandedGroups.includes(group.id) || !!searchTerm.trim()" @click="toggleGroup(group.id, $event)">
               <span class="group-index">0{{ groups.findIndex(item => item.id === group.id) + 1 }}</span>
               <span class="group-title-wrap"><strong>{{ group.title }}</strong><small>{{ group.intro }}</small></span>
               <ChevronDown :size="20" />
             </button>
-            <div v-if="expandedGroup === group.id || activeCategory !== 'all' || !!searchTerm" class="group-content">
+            <div v-if="expandedGroups.includes(group.id) || !!searchTerm.trim()" class="group-content">
               <div v-for="treatment in group.treatments" :key="treatment.name" class="treatment-row">
                 <div><strong>{{ treatment.name }}</strong><small v-if="treatment.note">{{ treatment.note }}</small></div>
                 <div class="treatment-prices"><span v-for="price in treatment.prices" :key="price">{{ price }}</span></div>
