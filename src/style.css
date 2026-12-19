@@ -1314,7 +1314,7 @@ img { display: block; width: 100%; }
 /* Make the prompt read as a label for the plant, not a separate button. */
 .plant-prompt {
   top: 70%;
-  left: 50%;
+  left: 28%;
   transform: translateX(-50%) rotate(-3deg);
 }
 .plant-prompt::after {
@@ -1325,7 +1325,7 @@ img { display: block; width: 100%; }
 @media (max-width: 700px) {
   .plant-prompt {
     top: 70%;
-    left: 50%;
+    left: 28%;
     transform: translateX(-50%) rotate(-3deg);
   }
 }
