@@ -1323,3 +1323,23 @@ img { display: block; width: 100%; }
     transform: translateX(-50%) rotate(-3deg);
   }
 }
+
+
+/* Bring the opening story together: less dead air between hero and introduction. */
+@media (min-width: 701px) {
+  .hero {
+    padding-bottom: 42px;
+  }
+  .about-section {
+    padding-top: 72px;
+  }
+}
+@media (max-width: 700px) {
+  .hero {
+    padding-bottom: 42px;
+  }
+  .about-section {
+    margin-top: 12px;
+    padding-top: 54px;
+  }
+}
