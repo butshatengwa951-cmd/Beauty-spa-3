@@ -314,7 +314,7 @@ async function toggleGroup(id: string, event: MouseEvent) {
       </section>
 
       <section id="day-spa" class="day-spa-section">
-        <div class="day-spa-visual"><img src="https://images.unsplash.com/photo-1620733723572-11c53f73a416?auto=format&fit=crop&w=1200&q=85" alt="A spa arrangement with a reed diffuser, rolled towel and candlelight" loading="lazy" /></div>
+        <div class="day-spa-visual"><img src="https://images.unsplash.com/photo-1731355774353-4131a8e13e55?auto=format&fit=crop&w=1200&q=85" alt="A woman receiving a relaxing back massage at a spa" loading="lazy" /></div>
         <div class="day-spa-copy">
           <p class="eyebrow"><span></span> MAKE A DAY OF IT</p>
           <h2>Take a little<br/><em>longer for you.</em></h2>
